@@ -8,12 +8,12 @@ const TOP_LASTMOD = '2026-11-21';
 
 export default defineConfig({
   site: 'https://mea-poikatsu.github.io',
-  base: '/mea-keijiban',
+  base: '/poilinka',
   trailingSlash: 'always',
   integrations: [
     sitemap({
       serialize(item) {
-        if (item.url.endsWith('/mea-keijiban/')) item.lastmod = TOP_LASTMOD;
+        if (item.url.endsWith('/poilinka/')) item.lastmod = TOP_LASTMOD;
         return item;
       },
     }),
