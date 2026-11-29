@@ -22,12 +22,12 @@ const {
 } = Astro.props;
 const canonical = SITE.siteUrl + canonicalPath;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : SITE.siteUrl + ogImage;
-const base = '/mea-keijiban';
+const base = '/poilinka';
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'メアのポイ活メディア',
-  url: 'https://mea-poikatsu.github.io/mea-poikatsu-media/',
+  url: 'https://mea-poikatsu.github.io/poinavia/',
   sameAs: [
     'https://x.com/pppppuririn',
     'https://note.com/k_n702',
@@ -48,7 +48,7 @@ const organizationLd = {
     <meta name="author" content={SITE.operator} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/mea-keijiban/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/poilinka/favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content={SITE.name} />
@@ -127,7 +127,7 @@ const organizationLd = {
         const anchor = target.closest('a') as HTMLAnchorElement | null;
         if (anchor) {
           const href = anchor.getAttribute('href') || '';
-          if (href.includes('mea-keijiban')) {
+          if (href.includes('poilinka')) {
             sendGaEvent('board_click', { from_site: location.hostname });
           }
           // 紹介リンクのクリック計測（再構築計画の計測基盤）：data-ref-service を持つ外部紹介リンクのみ対象。

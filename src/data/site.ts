@@ -3,12 +3,12 @@ export const SITE = {
   name: 'ポイ活ひろば',
   brand: 'メアのポイ活メディア',
   operator: 'メア',
-  siteUrl: 'https://mea-poikatsu.github.io/mea-keijiban',
+  siteUrl: 'https://mea-poikatsu.github.io/poilinka',
   description:
     'ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTok・サンポなど全19サービス＋その他に対応。使いたいコードを探したり、自分のコードを載せたりできます。',
   dateModified: '2026-11-25',
   gaMeasurementId: 'G-8BB8V3DRW8',
   xAccount: 'https://x.com/pppppuririn',
-  hubUrl: 'https://mea-poikatsu.github.io/mea-poikatsu-media/',
-  blogBaseUrl: 'https://mea-poikatsu.github.io/mea-poikatsu-blog',
+  hubUrl: 'https://mea-poikatsu.github.io/poinavia/',
+  blogBaseUrl: 'https://mea-poikatsu.github.io/poishirabe',
 } as const;

@@ -17,7 +17,7 @@ export const SITE = {
   description:
     "ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTokなど14サービス対応。使いたいコードを探したり、自分のコードを載せたりできます。",
   // ブログ（ポイ活ブログ）の公開 URL。紹介カードの「くわしい紹介」リンク先。
-  blogBaseUrl: "https://mea-poikatsu-blog.pages.dev",
+  blogBaseUrl: "https://poishirabe.pages.dev",
   // ハブ「メアのポイ活メディア」（現行の muse.ai URL。移行完了後に差し替える）
   hubUrl:
     "https://muse.ai/s/musezong-he-medeia-pr6xcxtfrplwxt/NPnupwzcqqtYUBN_-w0KoHvF5cDIBSAOBo4Nt8ve-5o",
