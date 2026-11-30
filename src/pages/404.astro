@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const base = '/poilinka';
+---
+
+<BaseLayout
+  title={`ページが見つかりません｜${SITE.name}`}
+  description="POILINKA（ポイリンカ）でお探しのページが見つかりませんでした。掲示板トップやサービス一覧からお探しください。"
+  canonicalPath="/404.html"
+>
+  <div class="wrap">
+    <p class="breadcrumb"><a href={`${base}/`}>{SITE.name}</a> ＞ ページが見つかりません</p>
+
+    <section class="panel legal">
+      <h1>ページが見つかりません</h1>
+      <p>お探しのページは、移動したか、削除された可能性があります。URLをご確認のうえ、もう一度お試しください。</p>
+
+      <h2>よく使われるページ</h2>
+      <p><a href={`${base}/`}>掲示板トップ</a>：みんなの紹介コード・招待コードを探せます。</p>
+      <p><a href={`${base}/rules/`}>ルール・FAQ</a>：投稿のルールと、よくある質問をまとめています。</p>
+      <p><a href={SITE.hubUrl}>POINAVIA（ポイナビア）</a>：ポイ活の総合案内（ハブ）です。サービスごとの紹介や攻略情報はこちらから。</p>
+    </section>
+  </div>
+</BaseLayout>
