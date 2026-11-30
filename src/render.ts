@@ -70,7 +70,7 @@ ${turnstileScript}
 <a class="brand" href="/">${esc(SITE.name)}</a>
 <nav class="header-nav" aria-label="メインメニュー">
 <a href="${esc(SITE.blogBaseUrl)}/" target="_blank" rel="noopener">ポイ活ブログ</a>
-<a href="${esc(SITE.hubUrl)}" target="_blank" rel="noopener">メアのポイ活メディア</a>
+<a href="${esc(SITE.hubUrl)}" target="_blank" rel="noopener">POINAVIA（ポイナビア）</a>
 <a href="/rules">ルール・FAQ</a>
 </nav>
 </div>

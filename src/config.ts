@@ -12,15 +12,14 @@ export interface Env {
 
 export const SITE = {
   name: "みんなの紹介コード掲示板",
-  brand: "メアのポイ活メディア",
+  brand: "POINAVIA（ポイナビア）",
   operator: "メア",
   description:
     "ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTokなど14サービス対応。使いたいコードを探したり、自分のコードを載せたりできます。",
   // ブログ（ポイ活ブログ）の公開 URL。紹介カードの「くわしい紹介」リンク先。
   blogBaseUrl: "https://poishirabe.pages.dev",
-  // ハブ「メアのポイ活メディア」（現行の muse.ai URL。移行完了後に差し替える）
-  hubUrl:
-    "https://muse.ai/s/musezong-he-medeia-pr6xcxtfrplwxt/NPnupwzcqqtYUBN_-w0KoHvF5cDIBSAOBo4Nt8ve-5o",
+  // ハブ「POINAVIA（ポイナビア）」（GitHub Pages の現行 URL。静的側 site.ts と一致）
+  hubUrl: "https://mea-poikatsu.github.io/poinavia/",
   xAccount: "https://x.com/pppppuririn",
   dateModified: "2026-11-21",
 } as const;
