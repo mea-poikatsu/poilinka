@@ -1,7 +1,7 @@
 // サイト共通の設定。値はすべて公開情報のみ（秘密情報は入れない）。
 export const SITE = {
-  name: 'ポイ活ひろば',
-  brand: 'メアのポイ活メディア',
+  name: 'POILINKA（ポイリンカ）',
+  brand: 'POINAVIA（ポイナビア）',
   operator: 'メア',
   siteUrl: 'https://mea-poikatsu.github.io/poilinka',
   description:
