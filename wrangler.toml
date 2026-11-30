@@ -20,10 +20,10 @@ migrations_dir = "migrations"
 
 # 公開してよい設定値（秘密情報は入れないこと）。
 # TURNSTILE_SITE_KEY: Turnstile ウィジェットのサイトキー。空なら Turnstile は無効（フォームに表示しない）。
-# GA_MEASUREMENT_ID: GA4 測定 ID（ブログと同一プロパティ。ユーザー提供待ち）。空なら GA スクリプトを出力しない。
+# GA_MEASUREMENT_ID: GA4 測定 ID（ブログと同一プロパティ G-8BB8V3DRW8。2026-11-30 設定済み）。空なら GA スクリプトを出力しない。
 [vars]
 TURNSTILE_SITE_KEY = ""
-GA_MEASUREMENT_ID = ""
+GA_MEASUREMENT_ID = "G-8BB8V3DRW8"
 
 # 秘密情報（wrangler secret put / ローカルは .dev.vars で設定。ここには書かない）:
 #   TURNSTILE_SECRET_KEY  Turnstile のシークレットキー。未設定ならサーバー側検証をスキップする（ローカル開発用）。
