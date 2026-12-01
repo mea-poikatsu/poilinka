@@ -40,7 +40,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   moppy: {
     slug: "moppy",
     blogSlug: "moppy",
-    benefit: "最大7,000P",
+    benefit: "最大2,000P",
     operatorCode: "7xaGA123",
     operatorUrl: "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123",
     blurb: "累計利用者1,400万人突破の人気ポイントサイト。",
