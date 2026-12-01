@@ -83,13 +83,13 @@ export const SERVICES: Service[] = [
     slug: 'moppy',
     name: 'モッピー',
     blogSlug: 'moppy',
-    benefit: '最大2,000P',
+    benefit: '最大7,000P',
     operatorCode: '7xaGA123',
     operatorUrl: 'https://pc.moppy.jp/entry/invite.php?invite=7xaGA123',
     blurb: '累計利用者1,400万人突破の人気ポイントサイト。',
     intro: [
       'モッピーは、累計利用者1,400万人突破、20年以上の運営実績がある人気ポイントサイトです。登録料・年会費は一切無料で、貯めたポイントは現金・PayPay・電子マネー・マイルに交換できます。',
-      '新規登録＆広告利用で最大2,000Pのチャンス。このページではモッピーの紹介コードを投稿・検索できます。',
+      '新規登録＆広告利用で最大7,000Pのチャンス。このページではモッピーの紹介コードを投稿・検索できます。',
     ],
     howTo: [
       '紹介URLからモッピーに新規登録する',
