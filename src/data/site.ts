@@ -10,5 +10,5 @@ export const SITE = {
   gaMeasurementId: 'G-8BB8V3DRW8',
   xAccount: 'https://x.com/pppppuririn',
   hubUrl: 'https://mea-poikatsu.github.io/poinavia/',
-  blogBaseUrl: 'https://mea-poikatsu.github.io/poishirabe',
+  gameUrl: 'https://mea-poikatsu.github.io/poigamequest',
 } as const;

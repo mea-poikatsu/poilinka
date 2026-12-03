@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BoardApp from '../components/BoardApp.astro';
-import { SERVICES } from '../data/services';
+import { SERVICES, NO_HUB_ANCHOR_SLUGS } from '../data/services';
 import { SITE } from '../data/site';
 
 // トップは「棚型」：19サービスを3つの棚に分けて並べる（S09デザイン決定 2026-11-25）。
@@ -72,7 +72,9 @@ const jsonLd = {
               </div>
               <div class="card-links">
                 <a href={`${base}/service/${s.slug}/`}>掲示板・くわしい紹介 →</a>
-                <a href={`${SITE.blogBaseUrl}/articles/${s.blogSlug}/`} target="_blank" rel="noopener">ブログで見る →</a>
+                {!NO_HUB_ANCHOR_SLUGS.includes(s.slug) && (
+                  <a href={`${SITE.hubUrl}#svc-${s.blogSlug}`} target="_blank" rel="noopener">POINAVIAで見る →</a>
+                )}
                 {s.operatorUrl && (
                   <a class="register-btn" href={s.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={s.slug} data-ref-placement="shelf" data-service={s.slug} data-position="shelf">登録はこちら</a>
                 )}

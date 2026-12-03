@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BoardApp from '../../components/BoardApp.astro';
-import { SERVICES, type Service } from '../../data/services';
+import { SERVICES, NO_HUB_ANCHOR_SLUGS, type Service } from '../../data/services';
 import { SITE } from '../../data/site';
 
 export function getStaticPaths() {
@@ -66,7 +66,9 @@ const jsonLd = [
         {service.operatorUrl && (
           <a class="register-btn" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{service.name}に登録する</a>
         )}
-        <a href={`${SITE.blogBaseUrl}/articles/${service.blogSlug}/`} target="_blank" rel="noopener">ブログのくわしい紹介を見る →</a>
+        {!NO_HUB_ANCHOR_SLUGS.includes(service.slug) && (
+          <a href={`${SITE.hubUrl}#svc-${service.blogSlug}`} target="_blank" rel="noopener">POINAVIAのくわしい紹介を見る →</a>
+        )}
       </div>
       <p class="section-note">上のコードは運営者（メア）の紹介コードです。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
     </section>

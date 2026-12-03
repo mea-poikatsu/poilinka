@@ -401,6 +401,10 @@ export const SERVICE_MAP: Record<string, Service> = Object.fromEntries(
 
 export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
 
+// POINAVIA（S01）トップ内アンカー（#svc-<blogSlug>）が存在しないサービス。
+// 旧ブログ POISHIRABE は削除済みで、S01 に未掲載のこの2サービスは POINAVIA へのリンクを出さない。
+export const NO_HUB_ANCHOR_SLUGS: readonly string[] = ['mirapoi', 'tokueru'];
+
 // 「その他」カテゴリ：19サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
 // 専用ページや運営者コードは持たないため SERVICES には含めず、スラッグだけを別に定義する。
 export const OTHER_SLUG = 'other';
