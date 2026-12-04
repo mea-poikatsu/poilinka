@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import AdSlot from '../components/AdSlot.astro';
 
 interface Props {
   title: string;
@@ -97,6 +98,9 @@ const organizationLd = {
     <main>
       <slot />
     </main>
+    <div class="wrap">
+      <AdSlot />
+    </div>
     <footer class="site-footer">
       <div class="wrap">
         <p class="pr-note">
