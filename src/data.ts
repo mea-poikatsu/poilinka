@@ -101,23 +101,6 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
     operatorUrl: "https://app.moneypig.gy/friend_code?friend_code=JUTN9FH",
     blurb: "ぶたの風船をタップして短いCMを見るだけでポイントが貯まるアプリ。",
   },
-  mirapoi: {
-    slug: "mirapoi",
-    blogSlug: "mirapoi",
-    benefit: "招待特典あり",
-    operatorCode: "P3CQCWG3",
-    operatorUrl:
-      "https://mirapoi.go.link?adj_t=2582zjy0&adj_deep_link=mirapoi%3A%2F%2Fref%3Fcode%3DP3CQCWG3&adj_fallback=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3&adj_redirect_macos=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3",
-    blurb: "野球の勝敗や天気など、未来を予想してコインが貯まるポイ活アプリ。",
-  },
-  tokueru: {
-    slug: "tokueru",
-    blogSlug: "tokueru",
-    benefit: "5,000ポイント",
-    operatorCode: "9459GJ",
-    operatorUrl: "https://tokueru.jp/invitations/9459GJ",
-    blurb: "歩数・タロット・ミッションでポイントが貯まるポイ活アプリ。登録した方・紹介した方の両方に5,000ポイント。",
-  },
   dips: {
     slug: "dips",
     blogSlug: "dips",
