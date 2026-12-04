@@ -603,3 +603,12 @@ html[data-theme="dark"] .shelf-plank {
   background: linear-gradient(180deg, #5a2c40 0%, #472233 55%, #381826 135%);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
 }
+
+/* 忍者AdMax広告枠（Worker側 public/assets/style.css から移植。--dim は Astro側の --muted に置換） */
+.ad-slot { margin: 20px auto; text-align: center; }
+.ad-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 2px; }
+.ad-pc { display: none; }
+@media (min-width: 768px) {
+  .ad-sp { display: none; }
+  .ad-pc { display: block; }
+}
