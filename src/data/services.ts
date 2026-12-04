@@ -1,4 +1,4 @@
-// 掲示板対象19サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
+// 掲示板対象17サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
 // コード・URL・特典・条件は台帳（referral-ledger.md）と MEMORY.md §3・§4 が正。
 // 変更する前に必ず prepost_referral_check の手順で照合すること。
 // operatorUrl が null のサービスは紹介URLが存在しない（勝手に作らない）。
@@ -233,44 +233,6 @@ export const SERVICES: Service[] = [
     notes: ['交換は300円分から、Amazonギフトカード・PayPayマネーライトなど13種類から選べます。レートは10pt＝1円です。'],
   },
   {
-    slug: 'mirapoi',
-    name: 'ミラポイ',
-    blogSlug: 'mirapoi',
-    benefit: '招待コード入力で400ptゲット',
-    operatorCode: 'P3CQCWG3',
-    operatorUrl:
-      'https://mirapoi.go.link?adj_t=2582zjy0&adj_deep_link=mirapoi%3A%2F%2Fref%3Fcode%3DP3CQCWG3&adj_fallback=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3&adj_redirect_macos=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3',
-    blurb: '野球の勝敗や天気など、未来を予想してコインが貯まるポイ活アプリ。',
-    intro: [
-      'ミラポイは、野球の勝敗や天気など、未来を予想して楽しむポイ活アプリです。予想が的中するとコインが貯まります。登録時には100ptの入会ボーナスがあります。',
-      'このページではミラポイの招待コードを投稿・検索できます。貯めたコインは300コインからAmazonギフトカード・PayPayなどに交換できます。',
-    ],
-    howTo: [
-      '紹介リンクからミラポイに登録する',
-      '登録時に招待コードを入力する（後から入力できない場合があります）',
-    ],
-    notes: ['招待コードを入力すると400ptがもらえます（2026-11-25確認）。登録時には100ptの入会ボーナスもあります。'],
-  },
-  {
-    slug: 'tokueru',
-    name: 'トクエル',
-    blogSlug: 'tokueru',
-    benefit: '双方5,000ポイント',
-    operatorCode: '9459GJ',
-    operatorUrl: 'https://tokueru.jp/invitations/9459GJ',
-    blurb: '歩数・タロット・ミッションでポイントが貯まるポイ活アプリ。登録で5,000ポイント。',
-    intro: [
-      'トクエルは、歩数・タロット・ミッションでポイントが貯まるポイ活アプリです。歩くだけでなく、毎日のミッションでもコツコツ貯められます。',
-      '新規登録時に招待コードを入力すると5,000ポイントがもらえます。このページではトクエルの招待コードを投稿・検索できます。',
-    ],
-    howTo: [
-      '紹介リンクからトクエルに新規登録する',
-      '登録時に招待コードを入力する',
-      '5,000ポイントを受け取る',
-    ],
-    notes: ['交換先はPayPayポイント・Amazonギフトカードなどです。'],
-  },
-  {
     slug: 'dips',
     name: 'dipsファーム',
     blogSlug: 'dips',
@@ -402,10 +364,10 @@ export const SERVICE_MAP: Record<string, Service> = Object.fromEntries(
 export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
 
 // POINAVIA（S01）トップ内アンカー（#svc-<blogSlug>）が存在しないサービス。
-// 旧ブログ POISHIRABE は削除済みで、S01 に未掲載のこの2サービスは POINAVIA へのリンクを出さない。
-export const NO_HUB_ANCHOR_SLUGS: readonly string[] = ['mirapoi', 'tokueru'];
+// 現在は対象なし（2026-12-05の全排除決定で対象2サービスは掲載自体を終了し、SERVICESから除去済み）。
+export const NO_HUB_ANCHOR_SLUGS: readonly string[] = [];
 
-// 「その他」カテゴリ：19サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
+// 「その他」カテゴリ：17サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
 // 専用ページや運営者コードは持たないため SERVICES には含めず、スラッグだけを別に定義する。
 export const OTHER_SLUG = 'other';
 export const OTHER_NAME = 'その他';
