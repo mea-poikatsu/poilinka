@@ -86,7 +86,7 @@ ${breadcrumbs(origin, [{ name: SITE.name, path: "/"}])}
 <p>ポイ活の紹介コードを、みんなで投稿し合える掲示板だよ💕 使いたいコードを探したり、自分のコードを載せて使ってもらったりできるの✨ 投稿はずっと残るから、後から見に来てくれた人にも届くよ♪</p>
 <p class="pr-note">このページには紹介プログラム（広告）が含まれます。くわしくは各ページ下部の表記を見てね。</p>
 </section>
-${adSlot()}
+${adSlot("first")}
 ${operatorCards(services)}
 <section class="panel rules-summary">
 <h2>掲示板のお約束 📝</h2>
@@ -110,7 +110,7 @@ ${posts.length? posts.map(postCard).join(""): '<p class="empty">まだ投稿が�
 </div>
 ${pagination("/", page, total, PAGE_SIZE)}
 </section>
-${adSlot()}
+${adSlot("last")}
 ${faqHtml()}
 `;
 const jsonLd = [
@@ -187,7 +187,7 @@ ${posts.length? posts.map(postCard).join(""): `<p class="empty">${esc(service.na
 </div>
 ${pagination(`/service/${slug}/`, page, total, PAGE_SIZE)}
 </section>
-${adSlot()}
+${adSlot("last")}
 `;
 return htmlResponse(
 layout(env, origin, {
