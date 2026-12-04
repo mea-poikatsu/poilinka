@@ -1,11 +1,19 @@
 ---
-// 忍者AdMaxの広告枠。Worker側（src/render.ts の adSlot()）と同じ構造・同じ2タグをAstro側へ移植したもの。
+// 忍者AdMaxの広告枠。Worker側（src/render.ts の adSlot()）と同じ構造をAstro側へ移植したもの。
+// position で枠を切り替える：first＝トップのヒーロー直後／last＝フッター前（既定）。
 // 配置はセクション境界にだけ置く（全サイト標準）。SP/PCの出し分けは global.css の .ad-sp / .ad-pc が担う。
 import { ADMAX } from '../data/site';
+
+interface Props {
+  position?: 'first' | 'last';
+}
+
+const { position = 'last' } = Astro.props;
+const tags = ADMAX[position];
 ---
 
 <div class="ad-slot" aria-label="広告">
   <div class="ad-label">広告</div>
-  <div class="ad-sp"><script src={ADMAX.spScript}></script></div>
-  <div class="ad-pc"><script src={ADMAX.pcScript}></script></div>
+  <div class="ad-sp"><script src={tags.spScript}></script></div>
+  <div class="ad-pc"><script src={tags.pcScript}></script></div>
 </div>
