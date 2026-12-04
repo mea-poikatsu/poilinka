@@ -26,11 +26,18 @@ export const SITE = {
 
 export const PAGE_SIZE = 20;
 
-// 忍者AdMaxの同期タグ（SP用 ID 1239768・PC用 ID 1239769）。ブログ側と同じ2タグ。
-// 同一タグの複数箇所流用は公式未確認（表示されない場合は箇所ごとに枠を作り直す）。
+// 忍者AdMaxの同期タグ（POILINKA専用枠）。配置位置ごとに枠を分ける。
+// first＝トップのヒーロー直後／last＝ページ末尾寄り。各位置にSP用・PC用のペアを持つ。
+// 静的側（src/data/site.ts）も同じタグ・同じ構造で揃える。
 export const ADMAX = {
-  spScript: "https://adm.shinobi.jp/s/2bf66d3fa0f7b313d221ccbe4ad2aaad",
-  pcScript: "https://adm.shinobi.jp/s/36245df0112ed5538fc93ea44079ca30",
+  first: {
+    spScript: "https://adm.shinobi.jp/s/bf6b3318babba72bb09de6da139f5523",
+    pcScript: "https://adm.shinobi.jp/s/360a17b34f7a16b0e34d65f593fb2bf4",
+  },
+  last: {
+    spScript: "https://adm.shinobi.jp/s/db82e4067393b2a0eae0598cf66b586d",
+    pcScript: "https://adm.shinobi.jp/s/a72885654820a11a29fe243fd48b4742",
+  },
 } as const;
 
 // 投稿まわりの制限値（設計書 §5.2 / §5.5）
