@@ -27,12 +27,13 @@ gtag('config', '${esc(id)}');
 </script>`;
 }
 
-export function adSlot(): string {
+export function adSlot(position: "first" | "last" = "last"): string {
+const tags = ADMAX[position];
 return `
 <div class="ad-slot" aria-label="広告">
 <div class="ad-label">広告</div>
-<div class="ad-sp"><script src="${ADMAX.spScript}"></script></div>
-<div class="ad-pc"><script src="${ADMAX.pcScript}"></script></div>
+<div class="ad-sp"><script src="${tags.spScript}"></script></div>
+<div class="ad-pc"><script src="${tags.pcScript}"></script></div>
 </div>`;
 }
 
