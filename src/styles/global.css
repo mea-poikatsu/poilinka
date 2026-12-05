@@ -1,7 +1,7 @@
-/* みんなの紹介コード掲示板 — ピンク基調・モバイルファースト（他サイトと共通トーン） */
+/* みんなの紹介コード掲示板 — ティール基調・モバイルファースト（他サイトと共通トーン） */
 :root {
   /* === デザインシステム（DESIGN_SYSTEM.md） === */
-  --color-primary: #e75480;
+  --color-primary: #0d9f8a;
   --color-primary-strong: #0d9f8a;
   --color-primary-dark: #0a7a68;
   --color-primary-soft: #e6f4f1;
@@ -47,8 +47,8 @@
   --radius-md: 14px;
   --radius-pill: 999px;
   --border-card: 1px solid var(--color-primary-line);
-  --shadow-card: 0 1px 3px rgba(194, 24, 91, 0.08);
-  --shadow-raised: 0 4px 14px rgba(194, 24, 91, 0.14);
+  --shadow-card: 0 1px 3px rgba(13, 159, 138, 0.08);
+  --shadow-raised: 0 4px 14px rgba(13, 159, 138, 0.14);
   /* === 旧変数（互換エイリアス） === */
   --pink: var(--color-primary);
   --pink-light: var(--color-primary-soft);
@@ -284,15 +284,15 @@ h3 { font-size: var(--text-h3); }
 :root {
   --gradient-brand: linear-gradient(100deg, #5cc9b8 0%, #25b39e 48%, #0d9f8a 100%);
   --gradient-primary: linear-gradient(135deg, #12a58d 0%, #0d9f8a 55%, #0a7a68 100%);
-  --gradient-primary-hover: linear-gradient(135deg, #b91a56 0%, #a8124c 60%, #8f0f40 100%);
-  --gradient-hero: linear-gradient(168deg, #fff6f9 0%, #ffeef5 55%, #ffdfec 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #0b8570 0%, #0a7a68 60%, #075e50 100%);
+  --gradient-hero: linear-gradient(168deg, #f2faf8 0%, #e6f4f1 55%, #d8efe9 100%);
   --gradient-badge: linear-gradient(135deg, #e6f4f1 0%, #d2ede8 100%);
-  --gradient-soft: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
-  --shadow-card-hover: 0 12px 28px rgba(194, 24, 91, 0.15);
-  --shadow-btn: 0 3px 10px rgba(194, 24, 91, 0.28);
-  --shadow-header: 0 2px 14px rgba(194, 24, 91, 0.08);
+  --gradient-soft: linear-gradient(180deg, #ffffff 0%, #f2f9f7 100%);
+  --shadow-card-hover: 0 12px 28px rgba(13, 159, 138, 0.15);
+  --shadow-btn: 0 3px 10px rgba(13, 159, 138, 0.28);
+  --shadow-header: 0 2px 14px rgba(13, 159, 138, 0.08);
   --radius-lg: 20px;
-  --ring-focus-soft: 0 0 0 4px rgba(231, 84, 128, 0.16);
+  --ring-focus-soft: 0 0 0 4px rgba(13, 159, 138, 0.16);
 }
 html { scroll-behavior: smooth; }
 ::selection { background: #ffd9e8; }
@@ -324,7 +324,7 @@ h2 {
 
 /* ヒーロー：淡グラデーションの額縁パネル */
 .hero {
-  background: var(--gradient-hero); border: 1px solid #f7c9da;
+  background: var(--gradient-hero); border: 1px solid #bfe0d9;
   border-radius: var(--radius-lg); padding: 10px; margin-top: 16px;
   box-shadow: var(--shadow-card); position: relative;
 }
@@ -337,7 +337,7 @@ h2 {
   background: var(--gradient-brand);
 }
 .service-card img.banner { border-radius: 12px; }
-.benefit-badge { background: var(--gradient-badge); border: 1px solid #f7c9da; border-radius: 10px; padding: 12px 14px; }
+.benefit-badge { background: var(--gradient-badge); border: 1px solid #bfe0d9; border-radius: 10px; padding: 12px 14px; }
 .benefit-icon { display: inline-flex; align-self: center; flex: none; }
 .benefit-icon svg { width: 20px; height: 20px; fill: var(--color-benefit-text); display: block; }
 .code-row code { background: var(--gradient-badge); }
@@ -346,7 +346,7 @@ h2 {
   background: var(--gradient-primary); box-shadow: var(--shadow-btn);
   transition: background .18s, box-shadow .18s;
 }
-.register-btn:hover { background: var(--gradient-primary-hover); box-shadow: 0 5px 14px rgba(194, 24, 91, 0.32); }
+.register-btn:hover { background: var(--gradient-primary-hover); box-shadow: 0 5px 14px rgba(13, 159, 138, 0.32); }
 .link-card { position: relative; border-radius: var(--radius-lg); padding-right: 36px; }
 .link-card::after {
   content: "›"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
@@ -394,7 +394,7 @@ tbody tr:hover { background: #e6f4f1; }
 /* 記事末尾CTA：グラデーション枠 */
 .article-end-cta {
   border: 2px solid transparent; border-radius: var(--radius-lg);
-  background: linear-gradient(#ffffff, #fff8fa) padding-box, var(--gradient-brand) border-box;
+  background: linear-gradient(#ffffff, #f4faf8) padding-box, var(--gradient-brand) border-box;
 }
 
 /* 空状態・吹き出し */
@@ -413,7 +413,7 @@ tbody tr:hover { background: #e6f4f1; }
 /* フッター：淡グラデーション地＋グラデーション上辺 */
 .site-footer {
   border-top: 3px solid transparent;
-  background: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%) padding-box, var(--gradient-brand) border-box;
+  background: linear-gradient(180deg, #ffffff 0%, #f2f9f7 100%) padding-box, var(--gradient-brand) border-box;
   padding: 28px 0 36px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -426,7 +426,7 @@ tbody tr:hover { background: #e6f4f1; }
 .panel { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 20px; }
 .form-panel {
   border: 2px solid transparent;
-  background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #8666c9, #e75480) border-box;
+  background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #8666c9, #0d9f8a) border-box;
 }
 .field input, .field select, .field textarea {
   padding: 12px 14px; background: #ffffff;
@@ -445,7 +445,7 @@ tbody tr:hover { background: #e6f4f1; }
 .post-card { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); position: relative; overflow: hidden; padding-left: 20px; }
 .post-card::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-  background: linear-gradient(180deg, #8666c9, #e75480);
+  background: linear-gradient(180deg, #8666c9, #0d9f8a);
 }
 .service-badge { background: linear-gradient(135deg, #8666c9, #7c5cbf); }
 .more-btn { transition: background-color .18s, color .18s; min-height: 48px; }
@@ -498,8 +498,8 @@ h1, .brand { font-weight: 900; }
   height: 14px;
   margin: 4px -4px 0;
   border-radius: 7px;
-  background: linear-gradient(180deg, #fbd9e6 0%, #f2a9c4 55%, #e75480 135%);
-  box-shadow: 0 6px 12px rgba(194, 24, 91, 0.18);
+  background: linear-gradient(180deg, #cdeae5 0%, #8fd0c4 55%, #25b39e 135%);
+  box-shadow: 0 6px 12px rgba(13, 159, 138, 0.18);
 }
 
 /* テーマ切替ボタン（段4 S09 段階1・PARTS_SPEC §18 テーマ基盤） */
@@ -545,11 +545,11 @@ html[data-theme="dark"] {
   --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
   --shadow-btn: 0 3px 10px rgba(0, 0, 0, 0.5);
   --shadow-header: 0 2px 14px rgba(0, 0, 0, 0.5);
-  --gradient-brand: linear-gradient(100deg, #f7a8c4 0%, #f27ba7 48%, #e75480 100%);
-  --gradient-hero: linear-gradient(168deg, #2a1a21 0%, #221318 55%, #1c1016 100%);
+  --gradient-brand: linear-gradient(100deg, #8fe0d2 0%, #4cc9b6 48%, #25b39e 100%);
+  --gradient-hero: linear-gradient(168deg, #12211e 0%, #0e1a17 55%, #0a1412 100%);
   --gradient-badge: linear-gradient(135deg, #0d2925 0%, #0a211e 100%);
-  --gradient-soft: linear-gradient(180deg, #251a20 0%, #1d1419 100%);
-  --ring-focus-soft: 0 0 0 4px rgba(242, 123, 167, 0.25);
+  --gradient-soft: linear-gradient(180deg, #15201d 0%, #101614 100%);
+  --ring-focus-soft: 0 0 0 4px rgba(76, 201, 182, 0.25);
 }
 /* 第2層：直書き値の個別上書き */
 html[data-theme="dark"] .site-header {
@@ -576,7 +576,7 @@ html[data-theme="dark"] .pr-box {
   border-color: var(--color-notice-line);
 }
 html[data-theme="dark"] .form-panel {
-  background: linear-gradient(#251a20, #251a20) padding-box, linear-gradient(135deg, #8666c9, #e75480) border-box;
+  background: linear-gradient(#251a20, #251a20) padding-box, linear-gradient(135deg, #8666c9, #4cc9b6) border-box;
 }
 html[data-theme="dark"] .field input,
 html[data-theme="dark"] .field select,
@@ -600,7 +600,7 @@ html[data-theme="dark"] .report-dialog {
 html[data-theme="dark"] input::placeholder,
 html[data-theme="dark"] textarea::placeholder { color: #b79aa6; }
 html[data-theme="dark"] .shelf-plank {
-  background: linear-gradient(180deg, #5a2c40 0%, #472233 55%, #381826 135%);
+  background: linear-gradient(180deg, #175048 0%, #123f39 55%, #0c2f2a 135%);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
 }
 
