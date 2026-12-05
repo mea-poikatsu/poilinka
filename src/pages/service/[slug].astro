@@ -51,6 +51,39 @@ const jsonLd = [
 
     {service.intro.map((p) => <p>{p}</p>)}
 
+    {service.codeCards ? (
+      <>
+        <section class="panel">
+          <h2>{service.name}の特典とメアのコード 🎁</h2>
+          {service.codeCardsLead && <p>{service.codeCardsLead}</p>}
+          <div class="card-links">
+            {service.operatorUrl && (
+              <a class="register-btn" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{service.name}に登録する</a>
+            )}
+            {!NO_HUB_ANCHOR_SLUGS.includes(service.slug) && (
+              <a href={`${SITE.hubUrl}#svc-${service.blogSlug}`} target="_blank" rel="noopener">POINAVIAのくわしい紹介を見る →</a>
+            )}
+          </div>
+          <p class="section-note">下の掲示板では、みんなが投稿したコードも探せます。</p>
+        </section>
+        {service.codeCards.map((card) => (
+          <section class="panel">
+            <h2>{service.name}の{card.label} 🎁</h2>
+            <div class="benefit-badge">
+              <span class="benefit-label">登録者特典</span>
+              <span class="benefit-value">{card.benefit}</span>
+            </div>
+            <div class="code-row">
+              <code>{card.code}</code>
+              <button class="copy-btn" type="button" data-copy={card.code} data-service={service.slug}>
+                <span class="copy-label">コピー</span>
+              </button>
+            </div>
+            <p class="section-note">{card.how}</p>
+          </section>
+        ))}
+      </>
+    ) : (
     <section class="panel">
       <h2>{service.name}の特典とメアの{codeLabel} 🎁</h2>
       <div class="benefit-badge">
@@ -73,6 +106,7 @@ const jsonLd = [
       </div>
       <p class="section-note">上のコードは運営者（メア）の{codeLabel}です。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
     </section>
+    )}
 
     <section>
       <h2>{service.name}のコードの使い方 📝</h2>
