@@ -1,12 +1,13 @@
+// 【自動生成・手編集禁止】このファイルは generate-s03-data.py が
+// 正本 services-data.json と表示側データ s03-display-data.json から生成する。
+// コード・URL・特典を直す時は正本側を直して再生成すること。
 // 紹介カード（運営者＝メアのコード）の表示データ。
-// コード・URL・特典は台帳（site-migration-inventory.md §4.1）とブログ記事の記載に一致させている。
-// 掲示板に表示するのは board_enabled=1 の14サービス分のみ。
 // ブログ記事 URL は `${SITE.blogBaseUrl}/articles/<blogSlug>/`。
 
 export interface ServiceCard {
   slug: string; // 掲示板の services.slug と一致
   blogSlug: string; // ポイ活ブログの記事スラッグ
-  benefit: string; // 特典の短い表記（ブログ記事と同一）
+  benefit: string; // 特典の短い表記
   operatorCode: string | null; // メアの紹介コード（楽天モバイル等リンクのみの場合は null）
   operatorUrl: string | null; // メアの紹介URL（ないサービスは null。勝手に作らない）
   blurb: string; // 1行紹介
