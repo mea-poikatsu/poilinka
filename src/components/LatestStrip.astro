@@ -1,0 +1,100 @@
+---
+// トップの新着ストリップ（読み取り専用）：全板の最新投稿を最大5件だけ表示し、
+// 各行から該当の板ページへリンクする。投稿・投稿フォームは置かない。
+// データ取得は BoardApp と同じ Supabase REST（読み取りのみ）。
+import { boardConfigured } from '../data/supabase';
+
+const base = '/poilinka';
+---
+
+{boardConfigured ? (
+  <div id="latest-list" data-board-base={`${base}/service/`}>
+    <p class="empty">読み込み中…</p>
+  </div>
+
+  <script>
+    import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../data/supabase';
+    import { SERVICES, OTHER_SLUG, OTHER_NAME } from '../data/services';
+
+    const NAMES: Record<string, string> = {
+      ...Object.fromEntries(SERVICES.map((s) => [s.slug, s.name])),
+      [OTHER_SLUG]: OTHER_NAME,
+    };
+    const dateFmt = new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    });
+
+    async function initLatest() {
+      const el = document.getElementById('latest-list') as HTMLElement | null;
+      if (!el || !SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      const boardBase = el.dataset.boardBase || '/poilinka/service/';
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+      };
+      try {
+        const params = new URLSearchParams();
+        params.set('select', 'id,service,code,nickname,comment,created_at,service_name');
+        params.set('status', 'eq.published');
+        params.set('order', 'created_at.desc');
+        // 対象外サービスの投稿（例：全排除済みサービス）は行にせず読み飛ばすため多めに取る
+        params.set('limit', '10');
+        let res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
+        if (!res.ok) {
+          // service_name カラムがまだ無い（移行SQL未実行）場合はカラムなしで取り直す
+          params.set('select', 'id,service,code,nickname,comment,created_at');
+          res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
+        }
+        if (!res.ok) throw new Error('load failed');
+        const posts = await res.json();
+        el.replaceChildren();
+        if (posts.length === 0) {
+          const em = document.createElement('p');
+          em.className = 'empty';
+          em.textContent = 'まだ投稿がありません。';
+          el.appendChild(em);
+          return;
+        }
+        let shown = 0;
+        for (const post of posts) {
+          if (shown >= 5) break;
+          // 板が存在しないサービス（全排除済み等）の投稿はリンク切れになるため出さない
+          if (post.service !== OTHER_SLUG && !(post.service in NAMES)) continue;
+          shown++;
+          const row = document.createElement('a');
+          row.className = 'latest-row';
+          row.href = `${boardBase}${post.service}/`;
+          const badge = document.createElement('span');
+          badge.className = 'service-badge';
+          badge.textContent = post.service === OTHER_SLUG
+            ? (post.service_name || OTHER_NAME)
+            : (NAMES[post.service] ?? post.service);
+          const code = document.createElement('code');
+          code.textContent = post.code;
+          const who = document.createElement('span');
+          who.className = 'who';
+          who.textContent = `${post.nickname || '無名'} ・ ${dateFmt.format(new Date(post.created_at))}`;
+          row.append(badge, code, who);
+          el.appendChild(row);
+        }
+        if (shown === 0) {
+          const em = document.createElement('p');
+          em.className = 'empty';
+          em.textContent = 'まだ投稿がありません。';
+          el.appendChild(em);
+        }
+      } catch {
+        el.replaceChildren();
+        const er = document.createElement('p');
+        er.className = 'empty';
+        er.textContent = '読み込みに失敗しました。各板ページから見てね。';
+        el.appendChild(er);
+      }
+    }
+
+    initLatest();
+  </script>
+) : (
+  <p class="empty">掲示板は公開準備中です。</p>
+)}
