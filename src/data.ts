@@ -72,7 +72,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   pokekatsu: {
     slug: "pokekatsu",
     blogSlug: "pokekatsu",
-    benefit: "合計1,300円分",
+    benefit: "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン",
     operatorCode: "2BGZ325P",
     operatorUrl: null,
     blurb: "スロットガチャが目玉のオンラインオリパ。",
