@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
     slug: 'freecash',
     name: 'Freecash',
     blogSlug: 'freecash',
-    benefit: '毎日のルーレットで無条件ボーナス',
+    benefit: '1,430円分＋毎日のルーレットで無条件ボーナス',
     operatorCode: '3BQLXB',
     operatorUrl: 'https://freecash.com/r/3BQLXB',
     blurb: 'ゲームを遊ぶだけで報酬が貯まる、海外発の人気ポイ活サービス。',
