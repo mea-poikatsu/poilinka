@@ -116,7 +116,78 @@ const jsonLd = [
       {service.notes.map((note) => <p class="section-note">※{note}</p>)}
     </section>
 
+    <section class="panel">
+      <h2>{service.name}に登録する 🎁</h2>
+      {service.codeCards ? (
+        <>
+          {service.codeCards.map((card) => (
+            <div class="code-row">
+              <span>{card.label}</span>
+              <code>{card.code}</code>
+              <button class="copy-btn" type="button" data-copy={card.code} data-service={service.slug}>
+                <span class="copy-label">コピー</span>
+              </button>
+            </div>
+          ))}
+        </>
+      ) : (
+        <>
+          <div class="benefit-badge">
+            <span class="benefit-label">登録者特典</span>
+            <span class="benefit-value">{service.benefit}</span>
+          </div>
+          <div class="code-row">
+            <code>{service.operatorCode}</code>
+            <button class="copy-btn" type="button" data-copy={service.operatorCode} data-service={service.slug}>
+              <span class="copy-label">コピー</span>
+            </button>
+          </div>
+        </>
+      )}
+      {service.operatorUrl && (
+        <div class="card-links">
+          <a class="register-btn" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-middle" data-service={service.slug} data-position="service-middle">{service.name}に登録する</a>
+        </div>
+      )}
+    </section>
+
     <BoardApp fixedService={service.slug} />
+
+    <section class="panel">
+      <h2>まだ登録していない方へ 🎁</h2>
+      {service.codeCards ? (
+        <>
+          {service.codeCards.map((card) => (
+            <div class="code-row">
+              <span>{card.label}</span>
+              <code>{card.code}</code>
+              <button class="copy-btn" type="button" data-copy={card.code} data-service={service.slug}>
+                <span class="copy-label">コピー</span>
+              </button>
+            </div>
+          ))}
+        </>
+      ) : (
+        <>
+          <div class="benefit-badge">
+            <span class="benefit-label">登録者特典</span>
+            <span class="benefit-value">{service.benefit}</span>
+          </div>
+          <div class="code-row">
+            <code>{service.operatorCode}</code>
+            <button class="copy-btn" type="button" data-copy={service.operatorCode} data-service={service.slug}>
+              <span class="copy-label">コピー</span>
+            </button>
+          </div>
+        </>
+      )}
+      {service.operatorUrl && (
+        <div class="card-links">
+          <a class="register-btn" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-bottom" data-service={service.slug} data-position="service-bottom">{service.name}に登録する</a>
+        </div>
+      )}
+    </section>
+
 
     <section>
       <h2>ほかのサービスの掲示板 🎀</h2>
