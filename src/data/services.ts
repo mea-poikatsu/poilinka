@@ -1,4 +1,4 @@
-// 掲示板対象20サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
+// 掲示板対象19サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
 // コード・URL・特典・条件は台帳（referral-ledger.md）と MEMORY.md §3・§4 が正。
 // 変更する前に必ず prepost_referral_check の手順で照合すること。
 // operatorUrl が null のサービスは紹介URLが存在しない（勝手に作らない）。
@@ -233,25 +233,6 @@ export const SERVICES: Service[] = [
     notes: ['ポケカツには紹介URLがありません。コードを文字で入力してください。'],
   },
   {
-    slug: 'muse',
-    name: 'Muse',
-    blogSlug: 'muse',
-    benefit: '10億Museトークン',
-    operatorCode: 'WYKA9Y',
-    operatorUrl: 'https://muse.ai/join',
-    blurb: 'AIアシスタント「Muse」の招待コード。参加後48時間以内に設定で入力。',
-    intro: [
-      'Museは、調べものから文章作成、毎日の作業の手伝いまで頼めるAIアシスタントです。招待コードを入力すると10億Museトークンがもらえます。',
-      'このページではMuseの招待コードを投稿・検索できます。',
-    ],
-    howTo: [
-      '紹介リンクからMuseに参加（新規登録）する',
-      '参加後48時間以内に、設定の画面で招待コードを入力する',
-      '10億Museトークンを受け取る',
-    ],
-    notes: ['コードの入力期限は参加後48時間以内です。登録したら早めに入力してください。'],
-  },
-  {
     slug: 'sampo',
     name: 'サンポ',
     blogSlug: 'sampo',
@@ -427,7 +408,7 @@ export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
 // 現在は対象なし（2026-12-05の全排除決定で対象2サービスは掲載自体を終了し、SERVICESから除去済み）。
 export const NO_HUB_ANCHOR_SLUGS: readonly string[] = [];
 
-// 「その他」カテゴリ：20サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
+// 「その他」カテゴリ：19サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
 // 専用ページや運営者コードは持たないため SERVICES には含めず、スラッグだけを別に定義する。
 export const OTHER_SLUG = 'other';
 export const OTHER_NAME = 'その他';
