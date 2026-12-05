@@ -10,6 +10,10 @@ interface Props {
 }
 const { fixedService } = Astro.props;
 const fixed = fixedService ? SERVICES.find((s) => s.slug === fixedService) : undefined;
+// 「その他」板ページ（/service/other/）は fixedService=OTHER_SLUG で固定する。
+// SERVICES に無いため fixed は undefined になるが、フォームはサービス名欄つきで固定表示する。
+const isOtherFixed = fixedService === OTHER_SLUG;
+const fixedName = fixed?.name ?? (isOtherFixed ? OTHER_NAME : '');
 const base = '/poilinka';
 ---
 
@@ -24,12 +28,20 @@ const base = '/poilinka';
 ) : (
   <div class="board-app" data-fixed-service={fixedService ?? ''}>
     <section class="panel form-panel" id="board-form">
-      <h2>{fixed ? `${fixed.name}のコードを投稿する` : '紹介コードを投稿する'} ✏️</h2>
+      <h2>{fixed || isOtherFixed ? `${fixedName}のコードを投稿する` : '紹介コードを投稿する'} ✏️</h2>
       <p class="form-error" id="form-error" hidden></p>
       <p class="form-ok" id="form-ok" hidden>投稿しました♪ 一覧に表示されています。</p>
       <form id="post-form" novalidate>
         {fixed ? (
           <input type="hidden" name="service" value={fixed.slug} />
+        ) : isOtherFixed ? (
+          <>
+            <input type="hidden" name="service" value={OTHER_SLUG} />
+            <div class="field" id="other-name-field">
+              <label for="f-other-name">サービス名 <span class="req">必須</span></label>
+              <input id="f-other-name" name="service_name" type="text" maxlength="50" placeholder="例：○○ポイント" autocomplete="off" />
+            </div>
+          </>
         ) : (
           <div class="field">
             <label for="f-service">サービス <span class="req">必須</span></label>
@@ -70,7 +82,7 @@ const base = '/poilinka';
     </section>
 
     <section class="list-section">
-      <h2>{fixed ? `${fixed.name}の投稿一覧（新しい順）` : '投稿一覧（新しい順）'} ✨</h2>
+      <h2>{fixed || isOtherFixed ? `${fixedName}の投稿一覧（新しい順）` : '投稿一覧（新しい順）'} ✨</h2>
       <form id="search-form" class="search-form">
         <input id="search-q" type="search" placeholder="コード・コメント・表示名で検索" autocomplete="off" />
         <button type="submit">検索</button>
@@ -125,10 +137,9 @@ const base = '/poilinka';
     background: var(--board); color: #fff; font-weight: 700; cursor: pointer;
     font-family: inherit;
   }
-  /* ダークテーマ（段4 S09 段階1-5）。色の指定のみ。検索ボタンは --color-board の
-     トークン追随を止めて #7c5cbf に固定する（白文字が読めなくなるため） */
+  /* ダークテーマ。色の指定のみ。検索ボタンはコルクテーマのティールに固定する */
   html[data-theme="dark"] .search-form input { background: var(--color-surface-raised); }
-  html[data-theme="dark"] .search-form button { background: #7c5cbf; }
+  html[data-theme="dark"] .search-form button { background: #0d9f8a; }
 </style>
 
 <script>
