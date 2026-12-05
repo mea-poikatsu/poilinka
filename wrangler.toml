@@ -1,7 +1,7 @@
-# みんなの紹介コード掲示板（mea-keijiban）
+# みんなの紹介コード掲示板（poilinka）
 # 構成: Workers Static Assets（public/）＋ Worker スクリプト（SSR/API）＋ D1
 # 完全無料の範囲のみ（Workers Free / D1 Free / Turnstile Free）。R2 は使わない。
-name = "mea-keijiban"
+name = "poilinka"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 workers_dev = true
