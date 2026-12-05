@@ -12,6 +12,7 @@ interface Props {
   service: Service;
 }
 const { service } = Astro.props;
+const codeLabel = service.codeLabel ?? '紹介コード';
 const base = '/poilinka';
 const title = `${service.name}の紹介コード掲示板｜${SITE.name}`;
 const description = `${service.name}の紹介コード・招待コードを投稿し合える掲示板。特典は${service.benefit}。コードの入力方法や条件も紹介しています。使いたいコードを探したり、自分のコードを載せたりできます。`;
@@ -51,7 +52,7 @@ const jsonLd = [
     {service.intro.map((p) => <p>{p}</p>)}
 
     <section class="panel">
-      <h2>{service.name}の特典とメアの紹介コード 🎁</h2>
+      <h2>{service.name}の特典とメアの{codeLabel} 🎁</h2>
       <div class="benefit-badge">
         <span class="benefit-label">登録者特典</span>
         <span class="benefit-value">{service.benefit}</span>
@@ -70,7 +71,7 @@ const jsonLd = [
           <a href={`${SITE.hubUrl}#svc-${service.blogSlug}`} target="_blank" rel="noopener">POINAVIAのくわしい紹介を見る →</a>
         )}
       </div>
-      <p class="section-note">上のコードは運営者（メア）の紹介コードです。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
+      <p class="section-note">上のコードは運営者（メア）の{codeLabel}です。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
     </section>
 
     <section>
