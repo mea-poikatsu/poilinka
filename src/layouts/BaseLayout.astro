@@ -84,6 +84,72 @@ const organizationLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
     <script is:inline>(function(){try{var t=localStorage.getItem('poigame-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+    <script is:inline>
+      // テーマ切替と紹介コードのコピーの操作ハンドラ（<head> で document へ委譲登録する）。
+      // body 末尾に置くと、本文中の同期広告スクリプトがパースを止めている間、ボタンが
+      // 見えていてもハンドラ未登録で無反応になる（2026-12-06 操作確認 P13／P14 の原因）。
+      // head で登録すれば、ヘッダーとコードカードが描画された時点から操作できる。
+      (function () {
+        function gaEvent(name, params) {
+          try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {}
+        }
+        function serviceFromPath() {
+          var m = location.pathname.match(/\/(?:articles|service)\/([^/]+)\//);
+          return m ? m[1] : '';
+        }
+        function drawThemeIcon() {
+          var icon = document.querySelector('.theme-toggle-icon');
+          if (icon) icon.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', drawThemeIcon);
+        else drawThemeIcon();
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (!t || typeof t.closest !== 'function') return;
+          if (t.closest('#theme-toggle, .theme-toggle')) {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('poigame-theme', next); } catch (err) {}
+            drawThemeIcon();
+            return;
+          }
+          var btn = t.closest('[data-copy]');
+          if (!btn) return;
+          var code = btn.getAttribute('data-copy') || '';
+          var label = btn.querySelector('.copy-label') || (btn.children.length === 0 ? btn : null);
+          function feedback() {
+            if (!label || label.getAttribute('data-copy-busy') === '1') return;
+            label.setAttribute('data-copy-busy', '1');
+            var original = label.textContent;
+            label.textContent = 'コピーしました ✓';
+            setTimeout(function () { label.textContent = original; label.setAttribute('data-copy-busy', ''); }, 2000);
+          }
+          function done() {
+            gaEvent('code_copy', { service: btn.getAttribute('data-service') || serviceFromPath() });
+            feedback();
+          }
+          function fallback() {
+            try {
+              var ta = document.createElement('textarea');
+              ta.value = code;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+            } catch (err) {}
+            done();
+          }
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(code).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -152,27 +218,7 @@ const organizationLd = {
             sendGaEvent('cta_click', { service: anchor.getAttribute('data-service') || gaServiceFromPath(), position: anchor.getAttribute('data-position') || 'card' });
           }
         }
-        const btn = target.closest('[data-copy]') as HTMLElement | null;
-        if (!btn) return;
-        const code = btn.getAttribute('data-copy') || '';
-        const copied = () => sendGaEvent('code_copy', { service: btn.getAttribute('data-service') || gaServiceFromPath() });
-        try {
-          await navigator.clipboard.writeText(code);
-          copied();
-          const label = btn.querySelector('.copy-label');
-          if (label) {
-            label.textContent = 'コピーしました ✓';
-            setTimeout(() => { label.textContent = 'コピー'; }, 2000);
-          }
-        } catch {
-          const ta = document.createElement('textarea');
-          ta.value = code;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          copied();
-        }
+        // [data-copy] のコピー処理は <head> の委譲ハンドラへ移設済み（P14対応。二重処理防止のためここでは扱わない）。
       });
       // 表は横スクロール可能なラッパーで包み、ページ全体の横スクロールを防ぐ
       document.querySelectorAll('main table').forEach((t) => {
@@ -185,24 +231,6 @@ const organizationLd = {
         }
       });
     </script>
-    <script is:inline>
-      // テーマ切替（PARTS_SPEC §18 テーマ基盤）。キーは全サイト共通の poigame-theme。
-      (function () {
-        var btn = document.getElementById('theme-toggle');
-        if (!btn) return;
-        var icon = btn.querySelector('.theme-toggle-icon');
-        function draw() {
-          var cur = document.documentElement.getAttribute('data-theme') || 'light';
-          if (icon) icon.textContent = cur === 'dark' ? '☀️' : '🌙';
-        }
-        btn.addEventListener('click', function () {
-          var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', cur);
-          try { localStorage.setItem('poigame-theme', cur); } catch (e) {}
-          draw();
-        });
-        draw();
-      })();
-    </script>
+    <!-- テーマ切替ハンドラは <head> の委譲ハンドラへ移設済み（P13対応。二重切替防止のためここには置かない）。 -->
   </body>
 </html>
