@@ -146,9 +146,9 @@ p { margin: 0.6em 0; }
 .card-links a { font-size: 0.88rem; font-weight: 700; }
 .code-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .code-row code {
-  font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em;
+  font-size: 1.45rem; font-weight: 700; letter-spacing: 0.04em;
   background: var(--pink-light); border: 1px dashed var(--pink);
-  padding: 4px 12px; border-radius: 8px; word-break: break-all;
+  padding: 8px 16px; border-radius: 8px; word-break: break-all;
 }
 .copy-btn {
   border: 1px solid var(--pink); background: var(--pink); color: #fff;
