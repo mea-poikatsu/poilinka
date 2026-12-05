@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoardApp from '../../components/BoardApp.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SERVICES, OTHER_SLUG, OTHER_NAME } from '../../data/services';
+import { SITE } from '../../data/site';
+
+// 「その他」の板ページ（2026-12-06 新設）。19サービス以外の紹介コードを、
+// サービス名の自由記入つきで投稿できる板。投稿データは本番 Supabase の
+// service='other' をそのまま読み書きする（移行なし）。
+const base = '/poilinka';
+const title = `${OTHER_NAME}の紹介コード掲示板｜${SITE.name}`;
+const description = 'POILINKA（ポイリンカ）で紹介している19サービス以外のサービスの紹介コードを、サービス名つきで投稿・検索できる掲示板。';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE.name, item: SITE.siteUrl + '/' },
+      { '@type': 'ListItem', position: 2, name: `${OTHER_NAME}の紹介コード掲示板`, item: `${SITE.siteUrl}/service/${OTHER_SLUG}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description,
+    url: `${SITE.siteUrl}/service/${OTHER_SLUG}/`,
+    inLanguage: 'ja',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath={`/service/${OTHER_SLUG}/`} jsonLd={jsonLd}>
+  <div class="wrap">
+    <p class="breadcrumb">
+      <a href={`${base}/`}>{SITE.name}</a> ＞ {OTHER_NAME}の紹介コード掲示板
+    </p>
+
+    <p class="pr-note">
+      ※このページはPRを含みます。運営者（メア）の紹介コード・リンク経由で登録し条件を満たすと、メアに紹介報酬が支払われる場合があります。あなたの特典が減ることはありません。くわしくは<a href={`${base}/ad-disclosure/`}>広告・紹介報酬に関する表記</a>を見てね。
+    </p>
+
+    <section class="board-head">
+      <span class="tape"></span>
+      <h1>{OTHER_NAME}の紹介コード掲示板</h1>
+      <p>
+        この板は、POILINKAで紹介している19サービス以外のサービスの紹介コードを、サービス名の自由記入つきで投稿できる板です。使いたいコードを探すのも、自分のコードを載せるのもOK♪
+      </p>
+    </section>
+
+    <section class="op-card cta-card">
+      <span class="pin"></span>
+      <h2>ほかのサービスの紹介コードも探すなら 🎁</h2>
+      <p>19サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
+      <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
+      <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
+    </section>
+
+    <BoardApp fixedService={OTHER_SLUG} />
+
+    <section class="paper">
+      <h2>ほかのサービスの掲示板 <span class="deco">🎀</span></h2>
+      <div class="board-chips">
+        {SERVICES.map((s) => (
+          <a href={`${base}/service/${s.slug}/`}>{s.name}</a>
+        ))}
+        <a href={`${base}/service/${OTHER_SLUG}/`} class="current">その他</a>
+      </div>
+    </section>
+
+    <AdSlot position="first" />
+
+    <section class="op-card cta-card">
+      <span class="pin"></span>
+      <h2>ポイ活の紹介コードまとめ 🎁</h2>
+      <p>19サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
+      <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
+      <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
+    </section>
+
+    <p class="article-meta">最終更新日：{SITE.dateModified}</p>
+    <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
+  </div>
+</BaseLayout>
