@@ -77,14 +77,6 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
     operatorUrl: null,
     blurb: "スロットガチャが目玉のオンラインオリパ。",
   },
-  muse: {
-    slug: "muse",
-    blogSlug: "muse",
-    benefit: "10億 Museトークン",
-    operatorCode: "WYKA9Y",
-    operatorUrl: null,
-    blurb: "AIアシスタント「Muse」の招待コード。参加後48時間以内に設定で入力。",
-  },
   sampo: {
     slug: "sampo",
     blogSlug: "sampo",
