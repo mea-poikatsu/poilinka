@@ -16,7 +16,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   freecash: {
     slug: "freecash",
     blogSlug: "freecash",
-    benefit: "約1,430円相当",
+    benefit: "1,430円分",
     operatorCode: "3BQLXB",
     operatorUrl: "https://freecash.com/r/3BQLXB",
     blurb: "ゲームを遊ぶだけで報酬が貯まる、海外発の人気ポイ活サービス。",
@@ -24,7 +24,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   warau: {
     slug: "warau",
     blogSlug: "warau",
-    benefit: "最大2,500pt",
+    benefit: "2,500円分",
     operatorCode: "bEs7",
     operatorUrl: "https://www.warau.jp/friend/reg/bEs5",
     blurb: "老舗ポイントサイト。1pt＝1円、最低300ptから交換できます。",
@@ -32,7 +32,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   hapitas: {
     slug: "hapitas",
     blogSlug: "hapitas",
-    benefit: "最大2,300円分",
+    benefit: "2,300円分",
     operatorCode: "INXAHV",
     operatorUrl: "https://hapitas.jp/appinvite?i=26164523",
     blurb: "お買い物やサービス利用で貯まるポイントサイト。1P＝1円。",
@@ -40,7 +40,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   moppy: {
     slug: "moppy",
     blogSlug: "moppy",
-    benefit: "最大7,000P",
+    benefit: "7,000円分",
     operatorCode: "7xaGA123",
     operatorUrl: "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123",
     blurb: "累計利用者1,400万人突破の人気ポイントサイト。",
@@ -64,7 +64,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   orikuji: {
     slug: "orikuji",
     blogSlug: "orikuji",
-    benefit: "両方に500pt",
+    benefit: "両方に500円分",
     operatorCode: "AZ3pOY",
     operatorUrl: "https://bit.ly/4fEUA8S",
     blurb: "0円でも楽しめるオンラインオリパ。コード入力は新規登録後24時間以内に。",
