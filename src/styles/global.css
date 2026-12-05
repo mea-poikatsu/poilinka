@@ -2,16 +2,16 @@
 :root {
   /* === デザインシステム（DESIGN_SYSTEM.md） === */
   --color-primary: #e75480;
-  --color-primary-strong: #c2185b;
-  --color-primary-dark: #9c1448;
-  --color-primary-soft: #fff0f5;
-  --color-primary-line: #f0c6d4;
+  --color-primary-strong: #0d9f8a;
+  --color-primary-dark: #0a7a68;
+  --color-primary-soft: #e6f4f1;
+  --color-primary-line: #bfe0d9;
   --color-bg: #fffafc;
   --color-surface: #ffffff;
   --color-text: #333333;
   --color-text-muted: #666666;
-  --color-benefit-bg: #fff0f5;
-  --color-benefit-text: #c2185b;
+  --color-benefit-bg: #e6f4f1;
+  --color-benefit-text: #0a7a68;
   --color-notice-bg: #fff8e1;
   --color-notice-line: #ffe082;
   --color-success-bg: #e8f7ee;
@@ -19,7 +19,7 @@
   --color-error-bg: #fdecec;
   --color-error-text: #b3261e;
   --color-board: #7c5cbf;
-  --color-focus: #c2185b;
+  --color-focus: #0d9f8a;
   --font-sans: "LINE Seed JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", YuGothic, sans-serif;
   --font-heading: "Zen Maru Gothic", "LINE Seed JP", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --font-code: "SF Mono", Menlo, Consolas, monospace;
@@ -282,11 +282,11 @@ h3 { font-size: var(--text-h3); }
 
 /* === デザイン進化 v2（2026-11-21 全面刷新・第2弾） === */
 :root {
-  --gradient-brand: linear-gradient(100deg, #f78fb8 0%, #e75480 48%, #c2185b 100%);
-  --gradient-primary: linear-gradient(135deg, #cf1f63 0%, #c2185b 55%, #a8124c 100%);
+  --gradient-brand: linear-gradient(100deg, #5cc9b8 0%, #25b39e 48%, #0d9f8a 100%);
+  --gradient-primary: linear-gradient(135deg, #12a58d 0%, #0d9f8a 55%, #0a7a68 100%);
   --gradient-primary-hover: linear-gradient(135deg, #b91a56 0%, #a8124c 60%, #8f0f40 100%);
   --gradient-hero: linear-gradient(168deg, #fff6f9 0%, #ffeef5 55%, #ffdfec 100%);
-  --gradient-badge: linear-gradient(135deg, #fff0f5 0%, #ffe3ee 100%);
+  --gradient-badge: linear-gradient(135deg, #e6f4f1 0%, #d2ede8 100%);
   --gradient-soft: linear-gradient(180deg, #ffffff 0%, #fff5f8 100%);
   --shadow-card-hover: 0 12px 28px rgba(194, 24, 91, 0.15);
   --shadow-btn: 0 3px 10px rgba(194, 24, 91, 0.28);
@@ -364,9 +364,9 @@ h2 {
 }
 
 /* 表：ヘッダーに淡グラデーション、行ホバー */
-th { background: linear-gradient(180deg, #fff0f5, #ffe6ef); }
+th { background: linear-gradient(180deg, #e6f4f1, #d9efea); }
 tbody tr { transition: background-color .15s; }
-tbody tr:hover { background: #fff0f5; }
+tbody tr:hover { background: #e6f4f1; }
 
 /* ステップ：グラデーション番号＋点線の接続 */
 .steps li::before { background: var(--gradient-primary); box-shadow: var(--shadow-btn); }
@@ -525,12 +525,12 @@ html[data-theme="dark"] {
   --color-text: #f2e9ec;
   --color-text-muted: #c9aeb9;
   --color-primary: #f27ba7;
-  --color-primary-strong: #f78fb8;
-  --color-primary-dark: #ffa4c8;
-  --color-primary-soft: #33202a;
-  --color-primary-line: #503243;
-  --color-benefit-bg: #33202a;
-  --color-benefit-text: #ffa4c8;
+  --color-primary-strong: #4cc9b6;
+  --color-primary-dark: #7fdccb;
+  --color-primary-soft: #0d2925;
+  --color-primary-line: #1d4a43;
+  --color-benefit-bg: #0d2925;
+  --color-benefit-text: #7fdccb;
   --color-notice-bg: #332a12;
   --color-notice-line: #6b5518;
   --color-success-bg: #14301f;
@@ -538,7 +538,7 @@ html[data-theme="dark"] {
   --color-error-bg: #3a1a16;
   --color-error-text: #ff9d94;
   --color-board: #c3aef0;
-  --color-focus: #f48fb1;
+  --color-focus: #4cc9b6;
   --color-surface-raised: #2e2129;
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45);
   --shadow-raised: 0 4px 14px rgba(0, 0, 0, 0.55);
@@ -547,7 +547,7 @@ html[data-theme="dark"] {
   --shadow-header: 0 2px 14px rgba(0, 0, 0, 0.5);
   --gradient-brand: linear-gradient(100deg, #f7a8c4 0%, #f27ba7 48%, #e75480 100%);
   --gradient-hero: linear-gradient(168deg, #2a1a21 0%, #221318 55%, #1c1016 100%);
-  --gradient-badge: linear-gradient(135deg, #33202a 0%, #2b1a23 100%);
+  --gradient-badge: linear-gradient(135deg, #0d2925 0%, #0a211e 100%);
   --gradient-soft: linear-gradient(180deg, #251a20 0%, #1d1419 100%);
   --ring-focus-soft: 0 0 0 4px rgba(242, 123, 167, 0.25);
 }
@@ -567,7 +567,7 @@ html[data-theme="dark"] .article-end-cta {
 }
 html[data-theme="dark"] .hero { border-color: var(--color-primary-line); }
 html[data-theme="dark"] .benefit-badge { border-color: var(--color-primary-line); }
-html[data-theme="dark"] th { background: linear-gradient(180deg, #33202a, #2b1a23); }
+html[data-theme="dark"] th { background: linear-gradient(180deg, #0d2925, #0a211e); }
 html[data-theme="dark"] tbody tr:hover { background: var(--color-primary-soft); }
 html[data-theme="dark"] .copy-btn:hover { background: #4a2436; }
 html[data-theme="dark"] ::selection { background: #5a2c40; color: #f2e9ec; }
