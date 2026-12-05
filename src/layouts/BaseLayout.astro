@@ -49,7 +49,11 @@ const organizationLd = {
     <meta name="author" content={SITE.operator} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/poilinka/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/poilinka/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/poilinka/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/poilinka/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/poilinka/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:site_name" content={SITE.name} />
@@ -84,7 +88,7 @@ const organizationLd = {
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={`${base}/`}><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span> {SITE.name}｜{SITE.brand}</a>
+        <a class="brand" href={`${base}/`} aria-label="POILINKA（ポイリンカ） トップへ"><img class="brand-logo" src={`${base}/logo-primary.png`} width="108" height="32" alt="POILINKA（ポイリンカ）" /></a>
         <nav class="main-nav" aria-label="メインナビゲーション">
           <a href={`${base}/`}>トップ</a>
           <a href={`${base}/rules/`}>ルール・FAQ</a>
