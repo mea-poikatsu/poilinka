@@ -311,6 +311,7 @@ article[id], h2[id], section[id] { scroll-margin-top: 88px; }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .brand-mark svg { width: 19px; height: 19px; fill: #ffffff; display: block; }
+.brand-logo { height: 32px; width: auto; display: block; }
 .main-nav a { padding: 8px 10px; border-radius: var(--radius-pill); transition: background-color .18s, color .18s; }
 .main-nav a:hover { background: var(--color-primary-soft); text-decoration: none; }
 
