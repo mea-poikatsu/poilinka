@@ -57,7 +57,7 @@ const jsonLd = {
     <p class="breadcrumb"><a href={`${base}/`}>{SITE.name}</a> ＞ ルール・FAQ</p>
     <h1>ルール・FAQ 📝</h1>
 
-    <section class="panel">
+    <section class="panel" id="pl-rules">
       <h2>掲示板のお約束 📝</h2>
       <ul class="rule-list">
         <li>投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」から投稿するそれ以外のサービスの紹介コードです。</li>
@@ -71,7 +71,7 @@ const jsonLd = {
       </ul>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="pl-posting">
       <h2>投稿のしかた</h2>
       <ol class="rule-list">
         <li>投稿フォームでサービスを選びます。</li>
@@ -81,7 +81,7 @@ const jsonLd = {
       <p>投稿の編集・削除機能はありません。削除してほしい投稿がある場合は、その投稿の「通報する」ボタンからご連絡ください。運営が確認して対応します。</p>
     </section>
 
-    <section>
+    <section id="pl-faq">
       <h2>よくある質問 ❓</h2>
       {faqs.map((f) => (
         <details class="faq-item">
