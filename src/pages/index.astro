@@ -44,7 +44,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
-  alternateName: SITE.brand,
+  alternateName: 'ポイリンカ',
   url: SITE.siteUrl + '/',
   description: SITE.description,
   inLanguage: 'ja',
@@ -59,7 +59,7 @@ function codeClass(code: string, isUrl: boolean): string {
 ---
 
 <BaseLayout
-  title={`${SITE.name}｜${SITE.brand}`}
+  title={`${SITE.name}｜ポイ活紹介コード掲示板`}
   canonicalPath="/"
   jsonLd={jsonLd}
 >
