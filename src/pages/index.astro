@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import LatestStrip from '../components/LatestStrip.astro';
-import { SERVICES } from '../data/services';
+import { SERVICES, CANON_UPDATED } from '../data/services';
 import { SITE } from '../data/site';
 
 // トップ＝板一覧の玄関（2026-12-06 作り直し本実装）。
@@ -22,12 +22,19 @@ const NOTE_COLORS: Record<string, string> = {
   tiktok: 'c2', 'tiktok-lite': 'c4', orikuji: 'c5', pokekatsu: 'c6', sampo: 'c1', butamaru: 'c3', dips: 'c2',
   'rakuten-mobile': 'c4', mercari: 'c2', paypay: 'c5', airwallet: 'c3', 'smbc-olive': 'c6',
 };
+const seenSlugs = new Set<string>();
 const SHELVES = SHELF_DEFS.map((d) => ({
   title: d.title,
   services: d.slugs
+    .filter((slug) => !seenSlugs.has(slug) && seenSlugs.add(slug))
     .map((slug) => SERVICES.find((s) => s.slug === slug))
     .filter((s): s is NonNullable<typeof s> => Boolean(s)),
 }));
+// 棚に未振り分けのサービスが増えてもトップから落ちないよう、残りを拾う棚を足す
+const unassigned = SERVICES.filter((s) => !seenSlugs.has(s.slug));
+if (unassigned.length > 0) SHELVES.push({ title: 'その他の掲載サービス', services: unassigned });
+const SERVICE_COUNT = SERVICES.length;
+const dateModified = [SITE.dateModified, CANON_UPDATED].filter(Boolean).sort().at(-1);
 
 const GARLAND_COLORS = ['#f66', '#f9a826', '#0d9f8a', '#5b8def', '#e77cd4', '#7bc950', '#ff8a5c'];
 const garland = Array.from({ length: 18 }, (_, i) => GARLAND_COLORS[i % GARLAND_COLORS.length]);
@@ -72,7 +79,7 @@ function codeClass(code: string, isUrl: boolean): string {
           <h1>ポイ活の紹介コード、<br />みんなで貼り合う掲示板</h1>
           <p>
             POILINKA（ポイリンカ）は、ポイ活の紹介コード・招待コードを、みんなで投稿し合える掲示板だよ♪
-            使いたいコードを探すのも、自分のコードを載せるのもOK。対応は全19サービス＋その他、投稿はすぐに公開されます。
+            使いたいコードを探すのも、自分のコードを載せるのもOK。対応は全{SERVICE_COUNT}サービス＋その他、投稿はすぐに公開されます。
           </p>
           <p>コードはサービスごとの「板」に分かれているよ。まずは入りたい板を選んでね。</p>
           <div class="cta-row">
@@ -107,7 +114,7 @@ function codeClass(code: string, isUrl: boolean): string {
         </div>
       </div>
       <p class="section-note">
-        投稿できるのは、この掲示板で紹介している19サービスの紹介コードと、「その他」を選んだ場合のそれ以外のサービスの紹介コードです。URLや個人情報は投稿できません（自動でブロックされます。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に限り紹介リンクを貼れます）。
+        投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」を選んだ場合のそれ以外のサービスの紹介コードです。URLや個人情報は投稿できません（自動でブロックされます。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に限り紹介リンクを貼れます）。
       </p>
     </section>
 
@@ -125,6 +132,7 @@ function codeClass(code: string, isUrl: boolean): string {
                   <span class="tape"></span>
                   <h3><a href={`${base}/service/${s.slug}/`}>{s.name}の掲示板</a></h3>
                   <span class="benefit">{s.benefit}</span>
+                  {s.deadline && <p class="blurb">期限：{s.deadline}</p>}
                   <p class="blurb">{s.blurb}</p>
                   <div class="op-code-block">
                     <span class="op-code-label">{labelText}</span>
@@ -148,7 +156,7 @@ function codeClass(code: string, isUrl: boolean): string {
             <span class="tape"></span>
             <h3>その他の掲示板</h3>
             <span class="benefit">サービス名を書いて投稿</span>
-            <p class="blurb">19サービス以外の紹介コードは、こちらの板にサービス名つきで投稿できます。</p>
+            <p class="blurb">{SERVICE_COUNT}サービス以外の紹介コードは、こちらの板にサービス名つきで投稿できます。</p>
             <span class="enter">板へ入る →</span>
           </a>
         </div>
@@ -166,7 +174,7 @@ function codeClass(code: string, isUrl: boolean): string {
     <section class="paper">
       <h2>掲示板のお約束 <span class="deco">📝</span></h2>
       <ul class="notes-list">
-        <li>投稿できるのは、この掲示板で紹介している19サービスの紹介コードと、「その他」から投稿するそれ以外のサービスの紹介コードです。</li>
+        <li>投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」から投稿するそれ以外のサービスの紹介コードです。</li>
         <li>URLの投稿は禁止です（URLスパム防止のため）。紹介コードだけを載せてください。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に紹介リンクを貼れます。</li>
         <li>メールアドレス・電話番号などの個人情報は絶対に載せないでください。</li>
         <li>同じコードは、投稿から10分間は再投稿できません。</li>
@@ -175,7 +183,7 @@ function codeClass(code: string, isUrl: boolean): string {
       <p><a href={`${base}/rules/`}>ルール・FAQの全文はこちら →</a></p>
     </section>
 
-    <p class="article-meta">最終更新日：{SITE.dateModified}</p>
+    <p class="article-meta">最終更新日：{dateModified}</p>
     <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
   </div>
 </BaseLayout>
