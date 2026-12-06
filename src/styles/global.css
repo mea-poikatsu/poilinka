@@ -60,7 +60,7 @@ h3 { font-size: 1.12rem; margin: 1.2em 0 0.5em; }
 p { margin: 0.6em 0; }
 :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 2px; }
 ::selection { background: #ffe08a; }
-article[id], h2[id], section[id] { scroll-margin-top: 88px; }
+article[id], h2[id], section[id] { scroll-margin-top: calc(var(--pl-subnav-top, 0px) + 72px); }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -88,6 +88,43 @@ article[id], h2[id], section[id] { scroll-margin-top: 88px; }
   font: inherit; font-size: 0.9rem; cursor: pointer;
 }
 .theme-toggle:hover { background: var(--cream); }
+/* ヘッダー表示崩れ修正（2026-12-06 実機画像）：
+   スマホではヘッダー（148px）とサブナビが両方 sticky top:0 で重なり、
+   ロゴが隠れてナビが途中で切れて見えた。スマホはヘッダーを通常配置にして
+   サブナビだけを追従させ、ナビは折り返さない横スクロール1行にする。
+   デスクトップはヘッダー追従のまま、サブナビをその下へずらす。 */
+:root { --pl-subnav-top: 0px; }
+@media (min-width: 820px) {
+  :root { --pl-subnav-top: 67px; }
+}
+@media (max-width: 819px) {
+  .site-header { position: static; }
+  .site-header .wrap {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand theme" "nav nav";
+    align-items: center;
+    gap: 2px 12px;
+    padding-top: 8px; padding-bottom: 6px;
+  }
+  .brand { grid-area: brand; }
+  .theme-toggle { grid-area: theme; margin-left: 0; min-height: 40px; padding: 6px 12px; }
+  .main-nav {
+    grid-area: nav;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 2px 6px;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex; align-items: center;
+    min-height: 40px; padding: 8px;
+  }
+}
 
 /* === フッター（現行構造を維持） === */
 .site-footer {
