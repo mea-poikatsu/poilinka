@@ -19,6 +19,8 @@ export interface Service {
   name: string;
   blogSlug: string;
   benefit: string;
+  deadline: string | null; // 正本 services-data.json の期限（なければ null）
+  verified: string | null; // 正本の特典・条件の確認日
   operatorCode: string;
   operatorUrl: string | null;
   codeIsUrl?: boolean;
@@ -37,6 +39,8 @@ export const SERVICES: Service[] = [
     name: 'Freecash',
     blogSlug: 'freecash',
     benefit: '1,430円分＋毎日のルーレットで無条件ボーナス',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: '3BQLXB',
     operatorUrl: 'https://freecash.com/r/3BQLXB',
     blurb: 'ゲームを遊ぶだけで報酬が貯まる、海外発の人気ポイ活サービス。',
@@ -58,6 +62,8 @@ export const SERVICES: Service[] = [
     name: 'ワラウ',
     blogSlug: 'warau',
     benefit: '2,500円分',
+    deadline: 'キャンペーンは2027-01-31まで（個別条件は登録から60日以内に達成）',
+    verified: '2026-12-03',
     operatorCode: 'bEs7',
     operatorUrl: 'https://www.warau.jp/friend/reg/bEs5',
     blurb: '老舗ポイントサイト。1pt＝1円、最低300ptから交換できます。',
@@ -79,6 +85,8 @@ export const SERVICES: Service[] = [
     name: 'ハピタス',
     blogSlug: 'hapitas',
     benefit: '2,300円分',
+    deadline: '12月紹介キャンペーンは2026-12-31まで（有効判定期限は2027-01-31まで）',
+    verified: '2026-12-03',
     operatorCode: 'INXAHV',
     operatorUrl: 'https://hapitas.jp/appinvite?i=26164523',
     blurb: 'お買い物やサービス利用で貯まるポイントサイト。1P＝1円。',
@@ -100,6 +108,8 @@ export const SERVICES: Service[] = [
     name: 'モッピー',
     blogSlug: 'moppy',
     benefit: '7,000円分',
+    deadline: null,
+    verified: '2026-12-03',
     operatorCode: '7xaGA123',
     operatorUrl: 'https://pc.moppy.jp/entry/invite.php?invite=7xaGA123',
     blurb: '累計利用者1,400万人突破の人気ポイントサイト。',
@@ -120,6 +130,8 @@ export const SERVICES: Service[] = [
     name: 'ECナビ',
     blogSlug: 'ecnavi',
     benefit: '1,500pt',
+    deadline: null,
+    verified: '2026-11-29',
     operatorCode: '4o3cz',
     operatorUrl: 'https://ecnavi.jp/invite/?id=4o3cz',
     blurb: '老舗ポイントサイト。買い物やアンケートなどでポイントが貯まります。',
@@ -141,6 +153,8 @@ export const SERVICES: Service[] = [
     name: 'ポイントタウン',
     blogSlug: 'pointtown',
     benefit: 'ミッション達成で2,000円分',
+    deadline: null,
+    verified: '2026-11-29',
     operatorCode: 'jYVXibYALfx2P',
     operatorUrl: 'https://www.pointtown.com/registration?intrid=jYVXib8GpEBSJ',
     blurb: 'GMOメディア運営・会員900万人以上の老舗ポイントサイト。1pt＝1円。',
@@ -163,6 +177,8 @@ export const SERVICES: Service[] = [
     name: 'げん玉',
     blogSlug: 'gendama',
     benefit: '入会で1,000円分＋ミッションクリアで5,000円分',
+    deadline: null,
+    verified: '2026-11-29',
     operatorCode: '4djvrxd2',
     operatorUrl: 'https://www.gendama.jp/invite/?frid=7578477&ref=90000-url',
     blurb: 'ゲームやサービス利用などでポイントが貯まるポイントサイト。',
@@ -184,6 +200,8 @@ export const SERVICES: Service[] = [
     name: 'TikTok',
     blogSlug: 'tiktok',
     benefit: '6,000円分',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: '284097117',
     operatorUrl: 'https://www.tiktok.com/d/2/ZS9f73DUaTHEE-3fczb/',
     blurb: '世界中で人気のショート動画アプリ。新規登録で報酬獲得チャンス。',
@@ -205,6 +223,8 @@ export const SERVICES: Service[] = [
     name: 'TikTok Lite',
     blogSlug: 'tiktok-lite',
     benefit: '1,400円分',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: '890270647',
     operatorUrl: 'https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/',
     blurb: 'TikTokの軽量版。動画視聴などでコツコツポイントが貯まります。',
@@ -226,6 +246,8 @@ export const SERVICES: Service[] = [
     name: 'オリくじ',
     blogSlug: 'orikuji',
     benefit: '双方に500円分',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: 'AZ3pOY',
     operatorUrl: 'https://bit.ly/4fEUA8S',
     blurb: '0円でも楽しめるオンラインオリパ。コード入力は新規登録後24時間以内に。',
@@ -247,6 +269,8 @@ export const SERVICES: Service[] = [
     name: 'ポケカツ',
     blogSlug: 'pokekatsu',
     benefit: '初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン',
+    deadline: null,
+    verified: '2026-11-23',
     operatorCode: '2BGZ325P',
     operatorUrl: null,
     blurb: 'スロットガチャが目玉のオンラインオリパ。',
@@ -267,6 +291,8 @@ export const SERVICES: Service[] = [
     name: 'サンポ',
     blogSlug: 'sampo',
     benefit: '双方4,000pt',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: 'GTKZ6E',
     operatorUrl: 'https://www.sampo.cash/r/GTKZ6E',
     blurb: '歩くだけでポイントが貯まる無料アプリ。1,000歩ごとに宝箱が届きます。',
@@ -289,6 +315,8 @@ export const SERVICES: Service[] = [
     name: 'ぶたまる',
     blogSlug: 'butamaru',
     benefit: '500pt',
+    deadline: null,
+    verified: '2026-11-24',
     operatorCode: 'JUTN9FH',
     operatorUrl: 'https://app.moneypig.gy/friend_code?friend_code=JUTN9FH',
     blurb: 'ぶたの風船をタップして短いCMを見るだけでポイントが貯まるアプリ。',
@@ -310,6 +338,8 @@ export const SERVICES: Service[] = [
     name: 'dipsファーム',
     blogSlug: 'dips',
     benefit: '水1,000g＋高級肥料10個',
+    deadline: null,
+    verified: '2026-11-29',
     operatorCode: 'MEAPOI',
     operatorUrl: 'https://dips.underduck.io/farm/invite',
     blurb: '作物を育てて本物のギフトカードに挑戦できる無料ゲーム。コード入力は登録から24時間以内に。',
@@ -349,6 +379,8 @@ export const SERVICES: Service[] = [
     name: '楽天モバイル',
     blogSlug: 'rakuten-mobile',
     benefit: '13,000円分',
+    deadline: null,
+    verified: '2026-11-28',
     operatorCode: 'https://r10.to/hgZk3d',
     operatorUrl: 'https://r10.to/hgZk3d',
     codeIsUrl: true,
@@ -373,6 +405,8 @@ export const SERVICES: Service[] = [
     name: 'メルカリ',
     blogSlug: 'mercari',
     benefit: '500円分',
+    deadline: null,
+    verified: '2026-11-28',
     operatorCode: 'HKRDNM',
     operatorUrl: 'https://link.jp.mercari.com/70tO/lpthbfqe',
     blurb: 'フリマアプリの定番。新規登録で500円分お得にお買い物できます。',
@@ -394,6 +428,8 @@ export const SERVICES: Service[] = [
     name: 'PayPay',
     blogSlug: 'paypay',
     benefit: '300円分',
+    deadline: null,
+    verified: '2026-11-28',
     operatorCode: '02-49XLFP8',
     operatorUrl: 'https://s.paypay.ne.jp/5HWsZW',
     blurb: 'スマホ決済の定番。紹介コード入力＋1,000円以上の決済で300pt。',
@@ -416,6 +452,8 @@ export const SERVICES: Service[] = [
     name: 'エアウォレット',
     blogSlug: 'airwallet',
     benefit: '300円分',
+    deadline: '新ラウンドは2026-12-21まで',
+    verified: '2026-11-24',
     operatorCode: '6nzih9k',
     operatorUrl: 'https://coinplus.go.link/jH372',
     blurb: '銀行口座間の送金が手数料無料でできるアプリ。新規登録でCOIN+残高300円分。',
@@ -436,6 +474,8 @@ export const SERVICES: Service[] = [
     name: 'SMBC Olive',
     blogSlug: 'olive',
     benefit: '1,000円分',
+    deadline: null,
+    verified: '2026-12-03',
     operatorCode: 'FF89103-3439377',
     operatorUrl: 'https://www.smbc.co.jp/kojin/redirect/referral04/index.html',
     blurb: '三井住友銀行のOliveアカウント紹介プログラム。条件達成でVポイント1,000pt。',
@@ -460,6 +500,9 @@ export const SERVICE_MAP: Record<string, Service> = Object.fromEntries(
 );
 
 export const SERVICE_SLUGS = SERVICES.map((s) => s.slug);
+
+// 正本 services-data.json の更新日（meta.updated）。最終更新日の導出に使う。
+export const CANON_UPDATED: string | null = '2026-12-06';
 
 // POINAVIA（S01）トップ内アンカー（#svc-<blogSlug>）が存在しないサービス。
 // 現在は対象なし。
