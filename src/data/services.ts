@@ -1,7 +1,7 @@
 // 【自動生成・手編集禁止】このファイルは generate-s03-data.py が
 // 正本 services-data.json と表示側データ s03-display-data.json から生成する。
 // コード・URL・特典・名称を直す時は正本側を直して再生成すること。
-// 掲示板対象19サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
+// 掲示板対象18サービスのマスタデータ（＋投稿フォームの「その他」カテゴリ）。
 // 変更する前に必ず prepost_referral_check の手順で照合すること。
 // operatorUrl が null のサービスは紹介URLが存在しない（勝手に作らない）。
 // codeIsUrl が true のサービス（楽天モバイル）は、紹介コードの代わりに
@@ -469,30 +469,6 @@ export const SERVICES: Service[] = [
       '登録は無料で始められます。難しい操作は必要ありません。',
     ],
   },
-  {
-    slug: 'smbc-olive',
-    name: 'SMBC Olive',
-    blogSlug: 'olive',
-    benefit: '1,000円分',
-    deadline: null,
-    verified: '2026-12-03',
-    operatorCode: 'FF89103-3439377',
-    operatorUrl: 'https://www.smbc.co.jp/kojin/redirect/referral04/index.html',
-    blurb: '三井住友銀行のOliveアカウント紹介プログラム。条件達成でVポイント1,000pt。',
-    intro: [
-      'SMBC Oliveは、三井住友銀行の金融サービス「Oliveアカウント」の紹介プログラムです。紹介コードでエントリーして条件を達成すると、Vポイント1,000ptがもらえます。',
-      'このページではSMBC Oliveの紹介コードを投稿・検索できます。',
-    ],
-    howTo: [
-      'エントリーフォームで紹介コードを入力してエントリーする',
-      'Oliveアカウントを契約する',
-      '契約日の翌月末時点で、残高が10,000円以上になるよう入金する',
-      'Vポイント1,000ptを受け取る',
-    ],
-    notes: [
-      '特典はVポイント1,000ptのみです。条件は「エントリー＋Oliveアカウント契約＋契約日の翌月末時点で残高10,000円以上」です。',
-    ],
-  },
 ];
 
 export const SERVICE_MAP: Record<string, Service> = Object.fromEntries(
@@ -508,7 +484,7 @@ export const CANON_UPDATED: string | null = '2026-12-06';
 // 現在は対象なし。
 export const NO_HUB_ANCHOR_SLUGS: readonly string[] = [];
 
-// 「その他」カテゴリ：19サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
+// 「その他」カテゴリ：18サービス以外の招待コードを、サービス名の自由記入つきで投稿できる。
 // 専用ページや運営者コードは持たないため SERVICES には含めず、スラッグだけを別に定義する。
 export const OTHER_SLUG = 'other';
 export const OTHER_NAME = 'その他';
