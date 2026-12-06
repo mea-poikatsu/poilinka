@@ -1,11 +1,12 @@
 // サイト共通の設定。値はすべて公開情報のみ（秘密情報は入れない）。
+import { SERVICES } from './services';
 export const SITE = {
   name: 'POILINKA（ポイリンカ）',
   brand: 'POINAVIA（ポイナビア）',
   operator: 'メア',
   siteUrl: 'https://mea-poikatsu.github.io/poilinka',
   description:
-    'ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTok・サンポなど全19サービス＋その他に対応。使いたいコードを探したり、自分のコードを載せたりできます。',
+    `ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTok・サンポなど全${SERVICES.length}サービス＋その他に対応。使いたいコードを探したり、自分のコードを載せたりできます。`,
   dateModified: '2026-12-06',
   gaMeasurementId: 'G-8BB8V3DRW8',
   xAccount: 'https://x.com/pppppuririn',
