@@ -2,15 +2,17 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BoardApp from '../../components/BoardApp.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { SERVICES, OTHER_SLUG, OTHER_NAME } from '../../data/services';
+import { SERVICES, OTHER_SLUG, OTHER_NAME, CANON_UPDATED } from '../../data/services';
 import { SITE } from '../../data/site';
 
-// 「その他」の板ページ（2026-12-06 新設）。19サービス以外の紹介コードを、
+// 「その他」の板ページ（2026-12-06 新設）。掲載サービス以外の紹介コードを、
 // サービス名の自由記入つきで投稿できる板。投稿データは本番 Supabase の
 // service='other' をそのまま読み書きする（移行なし）。
 const base = '/poilinka';
 const title = `${OTHER_NAME}の紹介コード掲示板｜${SITE.name}`;
-const description = 'POILINKA（ポイリンカ）で紹介している19サービス以外のサービスの紹介コードを、サービス名つきで投稿・検索できる掲示板。';
+const SERVICE_COUNT = SERVICES.length;
+const dateModified = [SITE.dateModified, CANON_UPDATED].filter(Boolean).sort().at(-1);
+const description = `POILINKA（ポイリンカ）で紹介している${SERVICE_COUNT}サービス以外のサービスの紹介コードを、サービス名つきで投稿・検索できる掲示板。`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -45,14 +47,14 @@ const jsonLd = [
       <span class="tape"></span>
       <h1>{OTHER_NAME}の紹介コード掲示板</h1>
       <p>
-        この板は、POILINKAで紹介している19サービス以外のサービスの紹介コードを、サービス名の自由記入つきで投稿できる板です。使いたいコードを探すのも、自分のコードを載せるのもOK♪
+        この板は、POILINKAで紹介している{SERVICE_COUNT}サービス以外のサービスの紹介コードを、サービス名の自由記入つきで投稿できる板です。使いたいコードを探すのも、自分のコードを載せるのもOK♪
       </p>
     </section>
 
     <section class="op-card cta-card">
       <span class="pin"></span>
       <h2>ほかのサービスの紹介コードも探すなら 🎁</h2>
-      <p>19サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
+      <p>{SERVICE_COUNT}サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
       <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
       <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
     </section>
@@ -74,12 +76,12 @@ const jsonLd = [
     <section class="op-card cta-card">
       <span class="pin"></span>
       <h2>ポイ活の紹介コードまとめ 🎁</h2>
-      <p>19サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
+      <p>{SERVICE_COUNT}サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
       <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
       <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
     </section>
 
-    <p class="article-meta">最終更新日：{SITE.dateModified}</p>
+    <p class="article-meta">最終更新日：{dateModified}</p>
     <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
   </div>
 </BaseLayout>
