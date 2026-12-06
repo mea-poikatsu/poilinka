@@ -54,7 +54,7 @@ return `<!DOCTYPE html>
 <link rel="canonical" href="${esc(canonical)}">
 ${meta.noindex? '<meta name="robots" content="noindex,follow">': ""}
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(SITE.brand)}">
+<meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${esc(canonical)}">
