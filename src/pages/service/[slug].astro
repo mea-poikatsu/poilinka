@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BoardApp from '../../components/BoardApp.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { SERVICES, OTHER_SLUG, type Service } from '../../data/services';
+import { SERVICES, OTHER_SLUG, CANON_UPDATED, type Service } from '../../data/services';
 import { SITE } from '../../data/site';
 
 export function getStaticPaths() {
@@ -14,6 +14,7 @@ interface Props {
 }
 const { service } = Astro.props;
 const codeLabel = service.codeLabel ?? '紹介コード';
+const dateModified = [SITE.dateModified, CANON_UPDATED, service.verified].filter(Boolean).sort().at(-1);
 const base = '/poilinka';
 const title = `${service.name}の紹介コード掲示板｜${SITE.name}`;
 const description = `${service.name}の紹介コード・招待コードを投稿し合える掲示板。特典は${service.benefit}。コードの入力方法や条件も紹介しています。使いたいコードを探したり、自分のコードを載せたりできます。`;
@@ -53,6 +54,8 @@ const jsonLd = [
       <span class="tape"></span>
       <h1>{service.name}の紹介コード掲示板</h1>
       <span class="benefit">登録者特典：{service.benefit}</span>
+      {service.deadline && <p class="section-note">期限：{service.deadline}</p>}
+      {service.verified && <p class="section-note">特典・条件の確認日：{service.verified}</p>}
       {service.intro.map((p) => <p>{p}</p>)}
     </section>
 
@@ -179,7 +182,7 @@ const jsonLd = [
       )}
     </section>
 
-    <p class="article-meta">最終更新日：{SITE.dateModified}</p>
+    <p class="article-meta">最終更新日：{dateModified}</p>
     <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
   </div>
 </BaseLayout>
