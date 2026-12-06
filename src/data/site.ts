@@ -10,8 +10,8 @@ export const SITE = {
   dateModified: '2026-12-06',
   gaMeasurementId: 'G-8BB8V3DRW8',
   xAccount: 'https://x.com/pppppuririn',
-  hubUrl: 'https://mea-poikatsu.github.io/poinavia/',
-  gameUrl: 'https://mea-poikatsu.github.io/poigamequest',
+  hubUrl: 'https://mea-poikatsu.github.io/poinavia/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=footer',
+  gameUrl: 'https://mea-poikatsu.github.io/poigamequest/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=footer',
 } as const;
 
 // 忍者AdMaxの同期タグ（POILINKA専用枠）。配置位置ごとに枠を分ける。
