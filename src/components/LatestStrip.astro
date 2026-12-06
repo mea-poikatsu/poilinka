@@ -15,6 +15,7 @@ const base = '/poilinka';
   <script>
     import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../data/supabase';
     import { SERVICES, OTHER_SLUG, OTHER_NAME } from '../data/services';
+    import { isExcludedServiceName } from '../lib/validate.js';
 
     const NAMES: Record<string, string> = {
       ...Object.fromEntries(SERVICES.map((s) => [s.slug, s.name])),
@@ -34,34 +35,47 @@ const base = '/poilinka';
         'Content-Type': 'application/json',
       };
       try {
-        const params = new URLSearchParams();
-        params.set('select', 'id,service,code,nickname,comment,created_at,service_name');
-        params.set('status', 'eq.published');
-        params.set('order', 'created_at.desc');
-        // 対象外サービスの投稿（例：全排除済みサービス）は行にせず読み飛ばすため多めに取る
-        params.set('limit', '10');
-        let res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
-        if (!res.ok) {
-          // service_name カラムがまだ無い（移行SQL未実行）場合はカラムなしで取り直す
-          params.set('select', 'id,service,code,nickname,comment,created_at');
-          res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
+        // 表示対象外（板が無いサービス／扱わないサービスの「その他」投稿）を
+        // 除外したうえで最新5件を出す。limit 後に除外すると5件に満たないまま
+        // 古い有効投稿が落ちるため、足りるまで次の束を取りに行く。
+        const valid: any[] = [];
+        let offset = 0;
+        let hasServiceName = true;
+        for (let batch = 0; batch < 5 && valid.length < 5; batch++) {
+          const params = new URLSearchParams();
+          params.set('select', hasServiceName
+            ? 'id,service,code,nickname,comment,created_at,service_name'
+            : 'id,service,code,nickname,comment,created_at');
+          params.set('status', 'eq.published');
+          params.set('order', 'created_at.desc,id.desc');
+          params.set('limit', '20');
+          params.set('offset', String(offset));
+          let res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
+          if (!res.ok && hasServiceName) {
+            hasServiceName = false;
+            params.set('select', 'id,service,code,nickname,comment,created_at');
+            res = await fetch(`${SUPABASE_URL}/rest/v1/posts?${params.toString()}`, { headers });
+          }
+          if (!res.ok) throw new Error('load failed');
+          const posts = await res.json();
+          offset += posts.length;
+          for (const post of posts) {
+            if (post.service !== OTHER_SLUG && !(post.service in NAMES)) continue;
+            if (post.service === OTHER_SLUG && isExcludedServiceName(post.service_name)) continue;
+            valid.push(post);
+            if (valid.length >= 5) break;
+          }
+          if (posts.length < 20) break;
         }
-        if (!res.ok) throw new Error('load failed');
-        const posts = await res.json();
         el.replaceChildren();
-        if (posts.length === 0) {
+        if (valid.length === 0) {
           const em = document.createElement('p');
           em.className = 'empty';
           em.textContent = 'まだ投稿がありません。';
           el.appendChild(em);
           return;
         }
-        let shown = 0;
-        for (const post of posts) {
-          if (shown >= 5) break;
-          // 板が存在しないサービス（全排除済み等）の投稿はリンク切れになるため出さない
-          if (post.service !== OTHER_SLUG && !(post.service in NAMES)) continue;
-          shown++;
+        for (const post of valid) {
           const row = document.createElement('a');
           row.className = 'latest-row';
           row.href = `${boardBase}${post.service}/`;
@@ -77,12 +91,6 @@ const base = '/poilinka';
           who.textContent = `${post.nickname || '無名'} ・ ${dateFmt.format(new Date(post.created_at))}`;
           row.append(badge, code, who);
           el.appendChild(row);
-        }
-        if (shown === 0) {
-          const em = document.createElement('p');
-          em.className = 'empty';
-          em.textContent = 'まだ投稿がありません。';
-          el.appendChild(em);
         }
       } catch {
         el.replaceChildren();
