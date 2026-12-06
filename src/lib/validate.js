@@ -53,6 +53,20 @@ export function spamProblem(values) {
 
 const CODE_ALLOWED = /^[A-Za-z0-9_-]+$/;
 
+// この掲示板で扱わないサービス（「その他」の自由記入・既存投稿の表示除外用）。
+// 名前そのものは画面に出さない。
+const EXCLUDED_SERVICE_NAMES = [
+  'トクエル', 'ミラポイ', 'アメフリ', 'ちょびリッチ', 'チョビリッチ',
+  'ポイントインカム', 'muse',
+];
+function normalizeServiceName(value) {
+  return String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\-・]/g, '');
+}
+export function isExcludedServiceName(value) {
+  const n = normalizeServiceName(value);
+  return EXCLUDED_SERVICE_NAMES.some((x) => n.includes(normalizeServiceName(x)));
+}
+
 /** メールアドレス・電話番号だけをチェックする（リンク型のコード欄用）。問題があれば理由文、なければ null。 */
 export function personalInfoProblem(values) {
   for (const value of values) {
@@ -102,6 +116,9 @@ export function validatePostInput(raw, validSlugs) {
     if (!serviceName) return { error: '「その他」の場合はサービス名を入力してください。' };
     if (serviceName.length > LIMITS.serviceNameMaxLength) {
       return { error: `サービス名は${LIMITS.serviceNameMaxLength}文字以内で入力してください。` };
+    }
+    if (isExcludedServiceName(serviceName)) {
+      return { error: 'このサービスはこの掲示板では扱っていません。' };
     }
   }
   if (displayName.length > LIMITS.displayNameMaxLength) {
