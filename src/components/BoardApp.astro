@@ -126,9 +126,9 @@ const base = '/poilinka';
 )}
 
 <style>
-  .search-form { display: flex; gap: 8px; margin: 12px 0 16px; }
+  .search-form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
   .search-form input {
-    flex: 1; min-width: 0; padding: 10px 12px; font-size: 1rem;
+    flex: 1 1 min(200px, 100%); min-width: 0; padding: 10px 12px; font-size: 1rem;
     border: 1px solid var(--line); border-radius: 999px; background: #fff;
     font-family: inherit;
   }
