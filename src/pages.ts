@@ -138,7 +138,7 @@ name: `${p.service_name}の紹介コード`,
 ];
 return htmlResponse(
 layout(env, origin, {
-title: `${SITE.name}｜${SITE.brand}`,
+title: `${SITE.name}｜ポイ活紹介コード掲示板`,
 description: SITE.description,
 canonicalPath: "/",
 jsonLd,
