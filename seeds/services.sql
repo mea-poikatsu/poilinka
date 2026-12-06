@@ -21,4 +21,3 @@ INSERT OR IGNORE INTO services (slug, name, code_label, has_url, board_enabled, 
   ('mercari',        'メルカリ',       '招待コード', 1, 0, 'others',       16, CAST(strftime('%s','now') AS INTEGER)),
   ('paypay',         'PayPay',         '紹介コード', 1, 0, 'payment-bank', 17, CAST(strftime('%s','now') AS INTEGER)),
   ('airwallet',      'エアウォレット', '紹介コード', 1, 0, 'payment-bank', 18, CAST(strftime('%s','now') AS INTEGER)),
-  ('smbc-olive',     'SMBC Olive',     '紹介コード', 1, 0, 'payment-bank', 19, CAST(strftime('%s','now') AS INTEGER));
