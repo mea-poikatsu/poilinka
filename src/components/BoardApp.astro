@@ -145,7 +145,7 @@ const base = '/poilinka';
 <script>
   import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../data/supabase';
   import { SERVICES, OTHER_SLUG, OTHER_NAME, LINK_CODE_SLUGS } from '../data/services';
-  import { validatePostInput, validateReportInput, LIMITS } from '../lib/validate.js';
+  import { validatePostInput, validateReportInput, LIMITS, isExcludedServiceName } from '../lib/validate.js';
 
   const PAGE_SIZE = 20;
   const SERVICE_NAMES: Record<string, string> = {
@@ -251,13 +251,15 @@ const base = '/poilinka';
           : 'id,service,code,nickname,comment,created_at',
       );
       params.set('status', 'eq.published');
-      params.set('order', 'created_at.desc');
+      params.set('order', 'created_at.desc,id.desc');
       params.set('limit', String(PAGE_SIZE));
       params.set('offset', String(offset));
       if (fixedService) params.set('service', `eq.${fixedService}`);
       if (searchQuery) {
         const q = searchQuery.replace(/[%_*,()]/g, ' ').trim();
-        if (q) params.set('or', `(code.ilike.*${q}*,comment.ilike.*${q}*,nickname.ilike.*${q}*)`);
+        if (q) params.set('or', hasServiceName
+          ? `(code.ilike.*${q}*,comment.ilike.*${q}*,nickname.ilike.*${q}*,service_name.ilike.*${q}*)`
+          : `(code.ilike.*${q}*,comment.ilike.*${q}*,nickname.ilike.*${q}*)`);
       }
       return `posts?${params.toString()}`;
     }
@@ -290,7 +292,21 @@ const base = '/poilinka';
             : 'まだ投稿がありません。最初の投稿をしてみてね♪';
           listEl.appendChild(empty);
         }
-        for (const post of posts) listEl.appendChild(postCard(post));
+        let shown = 0;
+        for (const post of posts) {
+          // 扱わないサービスの「その他」投稿は表示しない（offset は取得件数で進める）
+          if (post.service === OTHER_SLUG && isExcludedServiceName(post.service_name)) continue;
+          listEl.appendChild(postCard(post));
+          shown++;
+        }
+        if (shown === 0 && offset === 0 && posts.length < PAGE_SIZE && !listEl.querySelector('.empty')) {
+          const empty = document.createElement('p');
+          empty.className = 'empty';
+          empty.textContent = searchQuery
+            ? '見つかりませんでした。別の言葉で検索してみてね。'
+            : 'まだ投稿がありません。最初の投稿をしてみてね♪';
+          listEl.appendChild(empty);
+        }
         offset += posts.length;
         moreBtn.hidden = posts.length < PAGE_SIZE;
       } catch {
