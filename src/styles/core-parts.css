@@ -155,3 +155,4 @@
 :where(.cp-header.site-header),:where(.cp-header.mh){display:block;padding:0}
 :where(.cp-sheet.mh-sheet){bottom:auto}
 :where(dialog.cp-modal:not([open])){display:none}
+html[data-theme="dark"]{--brand-bg:#5d4126;--brand-surface:#2b211a;--brand-surface-2:#33271e;--brand-text:#f5ead9;--brand-muted:#cbb59a;--brand-line:#55432e;--brand-accent:#7fdccb;--brand-money:#ffb066;--brand-ok:#8fd7a4;--brand-warn:#f2cf8f;--brand-danger:#ff9d94;--brand-shadow:2px 3px 0 rgb(0 0 0/.45)}
