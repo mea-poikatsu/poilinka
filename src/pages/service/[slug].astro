@@ -57,7 +57,6 @@ const jsonLd = [
       <h1>{service.name}の紹介コード掲示板</h1>
       <div class="cp-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
       <span class="benefit">登録者特典：{service.benefit}</span>
-      {service.deadline && <p class="section-note cp-notice">期限：{service.deadline}</p>}
       {service.verified && <p class="section-note cp-notice">特典・条件の確認日：{service.verified}</p>}
       {service.intro.map((p) => <p>{p}</p>)}
     </section>
