@@ -108,7 +108,7 @@ export const SERVICES: Service[] = [
     name: 'モッピー',
     blogSlug: 'moppy',
     benefit: '7,000円分',
-    deadline: null,
+    deadline: '12月友達紹介キャンペーンは2026-12-31まで（常時特典の達成期限は入会月の翌々月末まで）',
     verified: '2026-12-03',
     operatorCode: '7xaGA123',
     operatorUrl: 'https://pc.moppy.jp/entry/invite.php?invite=7xaGA123',
