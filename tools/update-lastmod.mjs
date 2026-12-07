@@ -39,7 +39,7 @@ for (const file of walk(dist)) {
   const key = base + path;
   const hash = bodyHash(readFileSync(file, 'utf-8'));
   const prev = manifest[key];
-  if (!prev || prev.hash !== hash) {
+  if (!prev || !prev.lastmod || prev.hash !== hash) {
     manifest[key] = { hash, lastmod: today };
     changed++;
   }
