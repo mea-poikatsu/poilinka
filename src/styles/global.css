@@ -169,7 +169,7 @@ article[id], h2[id], section[id] { scroll-margin-top: calc(var(--pl-subnav-top, 
   box-shadow: 0 8px 20px rgba(60, 35, 5, 0.35);
   transform: rotate(-2deg); position: relative; margin: 0;
 }
-.polaroid img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1600 / 841; object-fit: cover; border-radius: 2px; }
+.polaroid img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 1600 / 841; object-fit: contain; border-radius: 2px; }
 .polaroid figcaption { text-align: center; font-size: 0.8rem; color: var(--ink-soft); padding-top: 8px; font-weight: 700; }
 .tape {
   position: absolute; width: clamp(72px, 24.43vw, 96px); aspect-ratio: 96 / 26; height: auto;
@@ -514,3 +514,5 @@ html[data-theme="dark"] .latest-row code { background: var(--cream); }
 html[data-theme="dark"] .more-btn { background: var(--color-surface-raised); color: var(--teal-dark); }
 html[data-theme="dark"] .btn.sub { background: var(--color-surface-raised); }
 html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color: #a68d70; }
+
+img{object-fit:contain!important;box-sizing:border-box}
