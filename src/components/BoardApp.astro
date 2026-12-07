@@ -18,7 +18,7 @@ const base = '/poilinka';
 ---
 
 {!boardConfigured ? (
-  <section class="panel">
+  <section class="panel cp-card">
     <h2>掲示板は公開準備中です 🛠️</h2>
     <p>
       投稿機能の準備が整い次第、ここで紹介コードの投稿・閲覧ができるようになります。
@@ -27,23 +27,23 @@ const base = '/poilinka';
   </section>
 ) : (
   <div class="board-app" data-fixed-service={fixedService ?? ''}>
-    <section class="panel form-panel" id="board-form">
+    <section class="panel form-panel cp-card" id="board-form">
       <h2>{fixed || isOtherFixed ? `${fixedName}のコードを投稿する` : '紹介コードを投稿する'} ✏️</h2>
-      <p class="form-error" id="form-error" hidden></p>
-      <p class="form-ok" id="form-ok" hidden>投稿しました♪ 一覧に表示されています。</p>
+      <p class="form-error cp-notice cp-notice--error" id="form-error" hidden></p>
+      <p class="form-ok cp-result" id="form-ok" hidden>投稿しました♪ 一覧に表示されています。</p>
       <form id="post-form" novalidate>
         {fixed ? (
           <input type="hidden" name="service" value={fixed.slug} />
         ) : isOtherFixed ? (
           <>
             <input type="hidden" name="service" value={OTHER_SLUG} />
-            <div class="field" id="other-name-field">
+            <div class="field cp-field" id="other-name-field">
               <label for="f-other-name">サービス名 <span class="req">必須</span></label>
               <input id="f-other-name" name="service_name" type="text" maxlength="50" placeholder="例：○○ポイント" autocomplete="off" />
             </div>
           </>
         ) : (
-          <div class="field">
+          <div class="field cp-field">
             <label for="f-service">サービス <span class="req">必須</span></label>
             <select id="f-service" name="service" required>
               <option value="">選んでください</option>
@@ -51,21 +51,21 @@ const base = '/poilinka';
               <option value={OTHER_SLUG}>{OTHER_NAME}（上記以外のサービス）</option>
             </select>
           </div>
-          <div class="field" id="other-name-field" hidden>
+          <div class="field cp-field" id="other-name-field" hidden>
             <label for="f-other-name">サービス名 <span class="req">必須</span></label>
             <input id="f-other-name" name="service_name" type="text" maxlength="50" placeholder="例：○○ポイント" autocomplete="off" />
           </div>
         )}
-        <div class="field">
+        <div class="field cp-field">
           <label for="f-name">表示名（任意）</label>
           <input id="f-name" name="nickname" type="text" maxlength="30" placeholder="未入力の場合は「無名」" autocomplete="off" />
         </div>
-        <div class="field">
+        <div class="field cp-field">
           <label for="f-code">紹介コード <span class="req">必須</span></label>
           <input id="f-code" name="code" type="text" maxlength="200" placeholder="例：ABC123" autocomplete="off" required />
-          <p class="section-note" id="link-code-note" hidden={!fixed?.codeIsUrl}>このサービスは紹介リンク型です。コードの代わりに、紹介リンク（URL）をそのまま貼ってください。</p>
+          <p class="section-note cp-notice" id="link-code-note" hidden={!fixed?.codeIsUrl}>このサービスは紹介リンク型です。コードの代わりに、紹介リンク（URL）をそのまま貼ってください。</p>
         </div>
-        <div class="field">
+        <div class="field cp-field">
           <label for="f-comment">一言コメント（任意）</label>
           <textarea id="f-comment" name="comment" rows="3" maxlength="200" placeholder="特典の感想など（URL・メールアドレス・電話番号は書けません）"></textarea>
           <p class="char-count"><span id="comment-count">0</span> / 200</p>
@@ -73,7 +73,7 @@ const base = '/poilinka';
         <div class="hp-field" aria-hidden="true">
           <label>この欄は入力しないでください<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
         </div>
-        <button type="submit" class="submit-btn" id="post-submit">投稿する</button>
+        <button type="submit" class="submit-btn cp-cta" id="post-submit">投稿する</button>
         <p class="form-note">
           投稿はすぐに公開されます。URL・メールアドレス・電話番号を含む投稿（リンク型サービスのコード欄は除く）、同じコードの10分以内の再投稿は自動でブロックされます。
           くわしくは<a href={`${base}/rules/`}>ルール・FAQ</a>を見てね。
@@ -83,26 +83,26 @@ const base = '/poilinka';
 
     <section class="list-section">
       <h2>{fixed || isOtherFixed ? `${fixedName}の投稿一覧（新しい順）` : '投稿一覧（新しい順）'} ✨</h2>
-      <form id="search-form" class="search-form">
+      <form id="search-form" class="search-form cp-search">
         <input id="search-q" type="search" placeholder="コード・コメント・表示名で検索" autocomplete="off" />
         <button type="submit">検索</button>
       </form>
-      <p class="section-note" id="search-state" hidden>
+      <p class="section-note cp-notice" id="search-state" hidden>
         「<span id="search-word"></span>」の検索結果を表示中。
         <button type="button" class="report-btn" id="search-clear">検索をクリア</button>
       </p>
-      <div class="post-list" id="post-list">
-        <p class="empty" id="list-loading"><span class="cp-skeleton" aria-label="読み込み中"><i></i><i></i><i></i></span></p>
+      <div class="post-list cp-news-list" id="post-list">
+        <p class="empty cp-empty" id="list-loading"><span class="cp-skeleton" aria-label="読み込み中"><i></i><i></i><i></i></span></p>
       </div>
-      <button type="button" class="more-btn" id="more-btn" hidden>もっと見る</button>
+      <button type="button" class="more-btn cp-cta cp-cta--sub cp-pagination" id="more-btn" hidden>もっと見る</button>
     </section>
 
-    <dialog class="report-dialog" id="report-dialog">
+    <dialog class="report-dialog cp-modal" id="report-dialog">
       <form id="report-form" novalidate>
         <h3>この投稿を通報する</h3>
-        <p class="form-error" id="report-error" hidden></p>
+        <p class="form-error cp-notice cp-notice--error" id="report-error" hidden></p>
         <input type="hidden" name="post_id" id="report-post-id" />
-        <div class="field">
+        <div class="field cp-field">
           <label for="r-reason">理由 <span class="req">必須</span></label>
           <select id="r-reason" name="reason" required>
             <option value="">選んでください</option>
@@ -113,12 +113,12 @@ const base = '/poilinka';
             <option value="other">その他</option>
           </select>
         </div>
-        <div class="field">
+        <div class="field cp-field">
           <label for="r-detail">詳しい内容（任意）</label>
           <textarea id="r-detail" name="detail" rows="3" maxlength="500"></textarea>
         </div>
-        <button type="submit" class="submit-btn" id="report-submit">通報する</button>
-        <button type="button" class="more-btn" id="report-cancel">キャンセル</button>
+        <button type="submit" class="submit-btn cp-cta" id="report-submit">通報する</button>
+        <button type="button" class="more-btn cp-cta cp-cta--sub" id="report-cancel">キャンセル</button>
         <p class="form-note">削除の依頼もこちらから受け付けています。運営が確認して対応します。</p>
       </form>
     </dialog>
@@ -180,7 +180,7 @@ const base = '/poilinka';
 
     function postCard(post: any): HTMLElement {
       const card = document.createElement('article');
-      card.className = 'post-card';
+      card.className = 'post-card cp-post-row';
 
       const head = document.createElement('div');
       head.className = 'post-head';
