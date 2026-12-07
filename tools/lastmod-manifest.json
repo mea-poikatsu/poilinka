@@ -1,0 +1,98 @@
+{
+  "/poilinka/": {
+    "hash": "5f3ee9521d89dac710382a655bfbccd22f4e3346d115391708f8e81e2bd33f5f",
+    "lastmod": "2026-12-06"
+  },
+  "/poilinka/ad-disclosure/": {
+    "hash": "4ae96e755d51b46e855c497e587ad32ebb757ecda672f8159c29b9b2c25dd368",
+    "lastmod": null
+  },
+  "/poilinka/privacy/": {
+    "hash": "53a74e07e0aeb3c5be29df3963d0aab4f8525f10f0aab0f7cab7b263d220cf7e",
+    "lastmod": null
+  },
+  "/poilinka/rules/": {
+    "hash": "588af430ce66efd7365b06dd045dc8285f92246184a6830b22cf1e480dcbdb54",
+    "lastmod": null
+  },
+  "/poilinka/service/airwallet/": {
+    "hash": "518ef44b7deae3ec37426b62ea8e914b418b6ded789fbe8a770804fece4f9924",
+    "lastmod": null
+  },
+  "/poilinka/service/butamaru/": {
+    "hash": "2313b1da8f9f5c5d7dcb3a05ac21e5e37bddb3b7246bff9a69229a7ea1a0cb54",
+    "lastmod": null
+  },
+  "/poilinka/service/dips/": {
+    "hash": "589fa3377a03907b7e9f769d6a77ae80a3ad1fc95f32a037e498c0a07e5d0354",
+    "lastmod": null
+  },
+  "/poilinka/service/ecnavi/": {
+    "hash": "2feaa7faf39ec9dc3ac7736062a1f2d497eca105ce32e4444218626379b44c9e",
+    "lastmod": null
+  },
+  "/poilinka/service/freecash/": {
+    "hash": "1d871443135e24df15fc7b7d33085e26d2877222ea5b1954ea80dd387598eee3",
+    "lastmod": null
+  },
+  "/poilinka/service/gendama/": {
+    "hash": "3676f3e7f29dff5de24605db6eac8e0b47a62aff5f22974ba09fa2e3b5b2cdc0",
+    "lastmod": null
+  },
+  "/poilinka/service/hapitas/": {
+    "hash": "5ff6f3756c5bcc68e8640ec1d297288bc3064f3804d4472e53f05e5d223a1cdc",
+    "lastmod": null
+  },
+  "/poilinka/service/mercari/": {
+    "hash": "9cc6232194b29a880aac7a79eca20d6c3bd9c1a3564b3f289b9ae9ab67cbd37c",
+    "lastmod": null
+  },
+  "/poilinka/service/moppy/": {
+    "hash": "28c26814ba0e24f56446f27609964972fd2415e3cd934d0f2e05fb504532b23d",
+    "lastmod": null
+  },
+  "/poilinka/service/orikuji/": {
+    "hash": "a76a975aa4a803655c1301ef309826d10a254cb79d2ef05ef5694bc77a417edc",
+    "lastmod": null
+  },
+  "/poilinka/service/other/": {
+    "hash": "689a12d085b90a01f5d27c0ba13daf00538cbeb3b916f0cb96023ef87be92b84",
+    "lastmod": null
+  },
+  "/poilinka/service/paypay/": {
+    "hash": "4447e589532ef0a4df424316d3ea6b410420a8c136aa9c6ce119313526697939",
+    "lastmod": null
+  },
+  "/poilinka/service/pointtown/": {
+    "hash": "e42d051ac4ce29ff1947f7e64bf2b6436776bfbda95eadedf5dffe13d212c246",
+    "lastmod": null
+  },
+  "/poilinka/service/pokekatsu/": {
+    "hash": "c364e493a004a421a1cc577d21258955536f3997a0caa5d4ee55c98f099f54e8",
+    "lastmod": null
+  },
+  "/poilinka/service/rakuten-mobile/": {
+    "hash": "251bf245b0314417be766a20769a11e89d2e683a6587358958f82571a4b89713",
+    "lastmod": null
+  },
+  "/poilinka/service/sampo/": {
+    "hash": "7b241ba1510ad840cf214676802e93c8de1e3277451063e8b8b4fbc7db8604f4",
+    "lastmod": null
+  },
+  "/poilinka/service/tiktok-lite/": {
+    "hash": "f5506f75e5ab5620ef0eb89e87c701371831c7eb21ced3646286358d94769db3",
+    "lastmod": null
+  },
+  "/poilinka/service/tiktok/": {
+    "hash": "072e3a78405745fe95d8768a3741c7a4a708ecc7859f2faf4dd7558d6bca981a",
+    "lastmod": null
+  },
+  "/poilinka/service/warau/": {
+    "hash": "270cc038031db7b1d401b210a0a457bfb5f137c1c5071ad204ef0bc4ca981f6f",
+    "lastmod": null
+  },
+  "/poilinka/terms/": {
+    "hash": "d7b4bf50aebd6068da632cc1ba4ef6c1c3cfc0927eca66a9c9fba886aff83aa6",
+    "lastmod": null
+  }
+}
