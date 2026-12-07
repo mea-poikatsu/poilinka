@@ -16,8 +16,16 @@ const { service } = Astro.props;
 const codeLabel = service.codeLabel ?? '紹介コード';
 const dateModified = [SITE.dateModified, CANON_UPDATED, service.verified].filter(Boolean).sort().at(-1);
 const base = '/poilinka';
-const title = `${service.name}の紹介コード掲示板｜${SITE.name}`;
-const description = `${service.name}の紹介コード・招待コードを投稿し合える掲示板。特典は${service.benefit}。コードの入力方法や条件も紹介しています。使いたいコードを探したり、自分のコードを載せたりできます。`;
+const deadlineText = service.deadline ?? '期限の定めなし（入力期限などの条件はページ内で確認）';
+const verifiedText = service.verified ? `特典・条件の確認日は${service.verified}。` : '';
+const codeText = service.codeCards
+  ? `コードは${service.codeCards.map((c) => `${c.label}「${c.code}」`).join('と')}の2種類。`
+  : service.codeIsUrl
+    ? '紹介コードではなく紹介リンク型です。'
+    : '';
+const title = `${service.name}の紹介コード掲示板｜特典${service.benefit}｜${SITE.name}`;
+const description = `${service.name}の紹介コード・招待コードを投稿し合える掲示板。登録者特典は${service.benefit}、期限は${deadlineText}。${verifiedText}${codeText}コードの入力方法や条件も紹介しています。使いたいコードを探したり、自分のコードを載せたりできます。`;
+const conclusion = `結論：${service.name}の紹介コード掲示板では、登録者特典${service.benefit}のコードを探したり、自分のコードを載せたりできます。期限は${deadlineText}です。${verifiedText}${codeText}`;
 // 紹介リンクボタンのラベル（dips は公式ページへの導線のため別ラベル）
 const urlLabel = service.slug === 'dips' ? '公式ページから登録する' : '紹介リンクから登録する';
 const jsonLd = [
@@ -56,8 +64,7 @@ const jsonLd = [
       <style>.cp-service-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);transform:rotate(-.4deg);display:block;margin-bottom:14px}.cp-cond-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cp-cond-chips span{font-size:12px;font-weight:800;border:1.5px dashed rgba(111,69,37,.55);border-radius:999px;padding:6px 11px;background:#FFFDF7;color:#3d2c1e}</style>
       <h1>{service.name}の紹介コード掲示板</h1>
       <div class="cp-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
-      <span class="benefit">登録者特典：{service.benefit}</span>
-      {service.verified && <p class="section-note cp-notice">特典・条件の確認日：{service.verified}</p>}
+      <p>{conclusion}</p>
       {service.intro.map((p) => <p>{p}</p>)}
     </section>
 
