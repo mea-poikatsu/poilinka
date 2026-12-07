@@ -62,7 +62,7 @@ h3 { font-size: clamp(1rem, 4.56vw, 1.12rem); margin: 1.2em 0 0.5em; }
 p { margin: 0.6em 0; }
 :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 2px; }
 ::selection { background: #ffe08a; }
-article[id], h2[id], section[id] { scroll-margin-top: calc(var(--pl-subnav-top, 0px) + 72px); }
+article[id], h2[id], section[id] { scroll-margin-top: calc(var(--brand-subnav-top, 0px) + 72px); }
 .table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -95,9 +95,9 @@ article[id], h2[id], section[id] { scroll-margin-top: calc(var(--pl-subnav-top, 
    ロゴが隠れてナビが途中で切れて見えた。スマホはヘッダーを通常配置にして
    サブナビだけを追従させ、ナビは折り返さない横スクロール1行にする。
    デスクトップはヘッダー追従のまま、サブナビをその下へずらす。 */
-:root { --pl-subnav-top: 0px; }
+:root { --brand-subnav-top: 0px; }
 @media (min-width: 820px) {
-  :root { --pl-subnav-top: 67px; }
+  :root { --brand-subnav-top: 67px; }
 }
 @media (max-width: 819px) {
   .site-header { position: static; }
