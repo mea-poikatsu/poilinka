@@ -64,11 +64,11 @@ function codeClass(code: string, isUrl: boolean): string {
   jsonLd={jsonLd}
 >
   <div class="wrap">
-    <section class="hero">
+    <section class="hero cp-hero">
       <div class="garland" aria-hidden="true">
         {garland.map((c) => <i style={`--c:${c}`}></i>)}
       </div>
-      <div class="hero-grid">
+      <div class="hero-grid cp-grid">
         <figure class="polaroid">
           <span class="tape"></span>
           <img src={`${base}/images/hero-board.jpg`} alt="コルクボードに付箋と写真を貼ったPOILINKAのイメージ" width="1600" height="841" />
@@ -83,20 +83,20 @@ function codeClass(code: string, isUrl: boolean): string {
           </p>
           <p>コードはサービスごとの「板」に分かれているよ。まずは入りたい板を選んでね。</p>
           <div class="cta-row">
-            <a class="btn" href="#boards">板一覧を見る</a>
-            <a class="btn sub" href="#howto">使い方を見る</a>
+            <a class="btn cp-cta" href="#boards">板一覧を見る</a>
+            <a class="btn sub cp-cta" href="#howto">使い方を見る</a>
           </div>
         </div>
       </div>
     </section>
 
-    <p class="pr-note">
+    <p class="pr-note cp-notice">
       ※このページはPRを含みます。運営者（メア）の紹介コード・リンク経由で登録し条件を満たすと、メアに紹介報酬が支払われる場合があります。あなたの特典が減ることはありません。くわしくは<a href={`${base}/ad-disclosure/`}>広告・紹介報酬に関する表記</a>を見てね。
     </p>
 
-    <section class="paper" id="howto">
+    <section class="paper cp-card" id="howto">
       <h2>この掲示板の使い方 <span class="deco">✨</span></h2>
-      <div class="steps">
+      <div class="steps cp-steps">
         <div class="step">
           <span class="num">1</span>
           <h3>板を選んでコードを探す</h3>
@@ -113,12 +113,12 @@ function codeClass(code: string, isUrl: boolean): string {
           <p>登録できたら、そのサービスの板ページの投稿フォームから、自分の紹介コードも投稿してみてね。</p>
         </div>
       </div>
-      <p class="section-note">
+      <p class="section-note cp-notice">
         投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」を選んだ場合のそれ以外のサービスの紹介コードです。URLや個人情報は投稿できません（自動でブロックされます。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に限り紹介リンクを貼れます）。
       </p>
     </section>
 
-    <div class="lb-filter" role="search"><input type="search" id="lb-q" placeholder="サービス名で絞り込む（例：ワラウ）" aria-label="サービス名で絞り込む" /><p id="lb-state" role="status"></p></div>
+    <div class="lb-filter cp-chip-row" role="search"><input type="search" id="lb-q" placeholder="サービス名で絞り込む（例：ワラウ）" aria-label="サービス名で絞り込む" /><p id="lb-state" role="status"></p></div>
     <style>.lb-filter{margin:18px 0 4px}.lb-filter input{width:100%;max-width:100%;box-sizing:border-box;padding:12px 16px;font-size:1rem;border:1.5px solid #c9a86a;border-radius:999px;background:#fffdf8;color:#333;font-family:inherit}.lb-filter p{margin:6px 4px;font-size:13px}</style>
     <script is:inline>(function(){var q=document.getElementById('lb-q'),st=document.getElementById('lb-state');function apply(){var w=(q.value||'').trim(),n=0;document.querySelectorAll('[data-lb-name]').forEach(function(c){var ok=!w||c.getAttribute('data-lb-name').indexOf(w)>=0;c.hidden=!ok;if(ok)n++;});st.textContent=w?n+'サービスを表示中':'';}q.addEventListener('input',apply);})();</script>
     <div class="lb-shelf-tabs" role="tablist" aria-label="棚の切り替え">
@@ -130,8 +130,8 @@ function codeClass(code: string, isUrl: boolean): string {
     <div id="boards">
       {SHELVES.map((shelf, shelfIndex) => (
         <section class="shelf" data-lb-shelf-section={String(shelfIndex)}>
-          <h2 class="shelf-title">{shelf.title}</h2>
-          <div class="note-grid">
+          <h2 class="shelf-title cp-section-head">{shelf.title}</h2>
+          <div class="note-grid cp-grid">
             {shelf.services.map((s) => {
               const isUrl = Boolean(s.codeIsUrl);
               const codeLabel = s.codeLabel ?? '紹介コード';
@@ -147,7 +147,7 @@ function codeClass(code: string, isUrl: boolean): string {
                   <div class="op-code-block">
                     <span class="op-code-label">{labelText}</span>
                     <code class={codeClass(s.operatorCode, isUrl)}>{s.operatorCode}</code>
-                    <button type="button" class="copy-btn" data-copy={s.operatorCode} data-service={s.slug}>
+                    <button type="button" class="copy-btn cp-cta cp-cta--sub" data-copy={s.operatorCode} data-service={s.slug}>
                       <span class="copy-label">コピー</span>
                     </button>
                   </div>
@@ -160,8 +160,8 @@ function codeClass(code: string, isUrl: boolean): string {
       ))}
 
       <section class="shelf">
-        <h2 class="shelf-title">その他のサービス</h2>
-        <div class="note-grid">
+        <h2 class="shelf-title cp-section-head">その他のサービス</h2>
+        <div class="note-grid cp-grid">
           <a class="note c1" href={`${base}/service/other/`}>
             <span class="tape"></span>
             <h3>その他の掲示板</h3>
@@ -173,17 +173,17 @@ function codeClass(code: string, isUrl: boolean): string {
       </section>
     </div>
 
-    <section class="paper">
+    <section class="paper cp-card">
       <h2>新着の投稿 <span class="deco">🆕</span></h2>
-      <p class="section-note">全板の新しい投稿です。行をタップすると、そのサービスの板へ移動します。</p>
+      <p class="section-note cp-notice">全板の新しい投稿です。行をタップすると、そのサービスの板へ移動します。</p>
       <LatestStrip />
     </section>
 
     <AdSlot position="first" />
 
-    <section class="paper">
+    <section class="paper cp-card">
       <h2>掲示板のお約束 <span class="deco">📝</span></h2>
-      <ul class="notes-list">
+      <ul class="notes-list cp-news-list">
         <li>投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」から投稿するそれ以外のサービスの紹介コードです。</li>
         <li>URLの投稿は禁止です（URLスパム防止のため）。紹介コードだけを載せてください。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に紹介リンクを貼れます。</li>
         <li>メールアドレス・電話番号などの個人情報は絶対に載せないでください。</li>
@@ -194,6 +194,6 @@ function codeClass(code: string, isUrl: boolean): string {
     </section>
 
     <p class="article-meta">最終更新日：{dateModified}</p>
-    <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
+    <p class="section-note cp-notice">公式との更新が遅れ異なる情報もございます。</p>
   </div>
 </BaseLayout>
