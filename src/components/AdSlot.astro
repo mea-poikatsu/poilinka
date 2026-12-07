@@ -12,7 +12,7 @@ const { position = 'last' } = Astro.props;
 const tags = ADMAX[position];
 ---
 
-<div class="ad-slot" aria-label="広告">
+<div class="ad-slot cp-ad" aria-label="広告">
   <div class="ad-label">広告</div>
   <div class="ad-sp"><script src={tags.spScript}></script></div>
   <div class="ad-pc"><script src={tags.pcScript}></script></div>
