@@ -50,12 +50,12 @@ const jsonLd = [
       ※このページはPRを含みます。運営者（メア）の紹介コード・リンク経由で登録し条件を満たすと、メアに紹介報酬が支払われる場合があります。あなたの特典が減ることはありません。くわしくは<a href={`${base}/ad-disclosure/`}>広告・紹介報酬に関する表記</a>を見てね。
     </p>
 
-    <section class="board-head" id="pl-benefit">
+    <section class="board-head" id="cp-benefit">
       <span class="tape"></span>
-      <img class="pl-service-visual" src={`${base}/images/tiles/${service.slug}.webp`} alt={`${service.name}のイメージ`} width="800" height="600" loading="lazy" />
-      <style>.pl-service-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);transform:rotate(-.4deg);display:block;margin-bottom:14px}.pl-cond-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pl-cond-chips span{font-size:12px;font-weight:800;border:1.5px dashed rgba(111,69,37,.55);border-radius:999px;padding:6px 11px;background:#FFFDF7;color:#3d2c1e}</style>
+      <img class="cp-service-visual" src={`${base}/images/tiles/${service.slug}.webp`} alt={`${service.name}のイメージ`} width="800" height="600" loading="lazy" />
+      <style>.cp-service-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);transform:rotate(-.4deg);display:block;margin-bottom:14px}.cp-cond-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cp-cond-chips span{font-size:12px;font-weight:800;border:1.5px dashed rgba(111,69,37,.55);border-radius:999px;padding:6px 11px;background:#FFFDF7;color:#3d2c1e}</style>
       <h1>{service.name}の紹介コード掲示板</h1>
-      <div class="pl-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
+      <div class="cp-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
       <span class="benefit">登録者特典：{service.benefit}</span>
       {service.deadline && <p class="section-note">期限：{service.deadline}</p>}
       {service.verified && <p class="section-note">特典・条件の確認日：{service.verified}</p>}
@@ -122,7 +122,7 @@ const jsonLd = [
       </section>
     )}
 
-    <section class="paper" id="pl-howto">
+    <section class="paper" id="cp-howto">
       <h2>{service.name}のコードの使い方 <span class="deco">📝</span></h2>
       <ol class="howto">
         {service.howTo.map((step) => <li>{step}</li>)}
@@ -162,7 +162,7 @@ const jsonLd = [
 
     <BoardApp fixedService={service.slug} />
 
-    <section class="paper" id="pl-others">
+    <section class="paper" id="cp-others">
       <h2>ほかのサービスの掲示板 <span class="deco">🎀</span></h2>
       <div class="board-chips">
         {SERVICES.map((s) => (
