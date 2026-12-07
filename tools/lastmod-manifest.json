@@ -13,11 +13,11 @@
   },
   "/poilinka/privacy/": {
     "hash": "53a74e07e0aeb3c5be29df3963d0aab4f8525f10f0aab0f7cab7b263d220cf7e",
-    "lastmod": null
+    "lastmod": "2026-11-21"
   },
   "/poilinka/rules/": {
     "hash": "588af430ce66efd7365b06dd045dc8285f92246184a6830b22cf1e480dcbdb54",
-    "lastmod": null
+    "lastmod": "2026-12-07"
   },
   "/poilinka/service/airwallet/": {
     "hash": "34f6100e47366a5efea1092d4fcc30be854f40f1b3f39ebb372f6b3f5bcfc72e",
@@ -97,6 +97,6 @@
   },
   "/poilinka/terms/": {
     "hash": "d7b4bf50aebd6068da632cc1ba4ef6c1c3cfc0927eca66a9c9fba886aff83aa6",
-    "lastmod": null
+    "lastmod": "2026-12-07"
   }
 }
