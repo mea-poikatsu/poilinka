@@ -96,7 +96,7 @@ const faqs = [
           <div class="pl-rail" data-pl-rail>
             {railServices.map((s) => (
               <a class="pl-card" href={`${base}/service/${s.slug}/`} data-pl-name={s.name}>
-                <img src={`${base}/images/tiles/${s.slug}.webp`} alt="" width="320" height="180" loading="lazy" />
+                <img src={`${base}/images/tiles/${s.slug}.webp`} alt={`${s.name}のイメージ`} width="320" height="180" loading="lazy" />
                 <b>{s.name}の掲示板</b>
                 <span>{s.benefit}</span>
               </a>
