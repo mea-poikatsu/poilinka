@@ -1,10 +1,13 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
 
-// F-22: lastmod は確かな日付があるページにのみ付ける。
-// このサイトではトップページだけが src/data/site.ts の SITE.dateModified（ページ上に最終更新日として表示）を持つため、
-// lastmod はトップページのみ。その他のページには付けない（ビルド日の一律設定はしない）。
-const TOP_LASTMOD = '2026-12-06';
+// sitemap lastmod 自動生成（2026-12-07 全体改善12）：
+// tools/update-lastmod.mjs が dist 本文ハッシュと tools/lastmod-manifest.json を比べ、
+// 本文が変わったページだけ lastmod を当日へ進める。ここでは manifest の値を付けるだけ。
+// ビルド日の一律設定はしない。manifest の変更はコミットに含めること。
+let LASTMOD = {};
+try { LASTMOD = JSON.parse(readFileSync(new URL('./tools/lastmod-manifest.json', import.meta.url), 'utf-8')); } catch {}
 
 export default defineConfig({
   site: 'https://mea-poikatsu.github.io',
@@ -13,7 +16,8 @@ export default defineConfig({
   integrations: [
     sitemap({
       serialize(item) {
-        if (item.url.endsWith('/poilinka/')) item.lastmod = TOP_LASTMOD;
+        const entry = LASTMOD[new URL(item.url).pathname];
+        if (entry?.lastmod) item.lastmod = entry.lastmod;
         return item;
       },
     }),
