@@ -20,7 +20,7 @@ export const SITE = {
   blogBaseUrl: "https://poishirabe.pages.dev",
   // ハブ「POINAVIA（ポイナビア）」（GitHub Pages の現行 URL。静的側 site.ts と一致）
   hubUrl: "https://mea-poikatsu.github.io/poinavia/",
-  xAccount: "https://x.com/pppppuririn",
+  xAccount: "https://x.com/Boukansaizin000",
   dateModified: "2026-11-21",
 } as const;
 
