@@ -154,9 +154,9 @@ const organizationLd = {
     </script>
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header cp-header">
       <div class="wrap">
-        <a class="brand" href={`${base}/`} aria-label="POILINKA（ポイリンカ） トップへ"><img class="brand-logo" src={`${base}/logo-primary.png`} width="108" height="32" alt="POILINKA（ポイリンカ）" /></a>
+        <a class="brand" href={`${base}/`} aria-label="POILINKA（ポイリンカ） トップへ"><img class="brand-logo cp-logo-frame" src={`${base}/logo-primary.png`} width="108" height="32" alt="POILINKA（ポイリンカ）" /></a>
         <nav class="main-nav" aria-label="メインナビゲーション">
           <a href={`${base}/`}>トップ</a>
           <a href={`${base}/rules/`}>ルール・FAQ</a>
@@ -175,9 +175,9 @@ const organizationLd = {
       <AdSlot position="last" />
     </div>
     <PartsLayer variant="end" path={canonicalPath} />
-    <footer class="site-footer">
+    <footer class="site-footer cp-footer">
       <div class="wrap">
-        <p class="pr-note">
+        <p class="pr-note cp-notice">
           ※この掲示板はPR（紹介リンク・アフィリエイト）を含みます。運営者（メア）の紹介コード・紹介リンク経由で登録し、所定の条件を満たすと、メアに各サービスの運営会社から紹介報酬が支払われる場合があります。紹介報酬が発生しても、利用する方の特典が減ったり料金が上乗せされたりすることはありません。来訪者のみなさんが投稿した紹介コードは、各投稿者の責任で掲載されています。特典額・条件は2026年11月21日時点の各サービス公式情報に基づきます。最新の条件は各公式ページでご確認ください。
         </p>
         <nav class="foot-nav" aria-label="フッターナビゲーション">
@@ -239,8 +239,8 @@ const organizationLd = {
   
 <!-- live-base additive parts: share + to-top (existing composition unchanged) -->
 <style>.lb-share{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px auto;padding:0 14px}.lb-share a,.lb-share button{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer}.lb-totop{position:fixed;right:14px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:95;width:clamp(44px,12.21vw,52px);aspect-ratio:1;height:auto;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#333;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s}.lb-totop.show{opacity:1;pointer-events:auto}</style>
-<div class="lb-share"><a href="https://x.com/intent/post?url=" data-lb-share target="_blank" rel="noopener">Xで共有</a><button type="button" data-lb-copy>URLをコピー</button><span data-lb-msg aria-live="polite"></span></div>
-<button type="button" class="lb-totop" data-lb-totop aria-label="トップへ戻る">↑</button>
+<div class="lb-share cp-share"><a href="https://x.com/intent/post?url=" data-lb-share target="_blank" rel="noopener">Xで共有</a><button type="button" data-lb-copy>URLをコピー</button><span data-lb-msg aria-live="polite"></span></div>
+<button type="button" class="lb-totop cp-to-top" data-lb-totop aria-label="トップへ戻る">↑</button>
 <script is:inline>(function(){var a=document.querySelector('[data-lb-share]');if(a)a.href='https://x.com/intent/post?url='+encodeURIComponent(location.href);var b=document.querySelector('[data-lb-copy]'),msg=document.querySelector('[data-lb-msg]');if(b)b.addEventListener('click',function(){function done(){if(msg)msg.textContent='コピーしました';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done).catch(done);}else done();});var t=document.querySelector('[data-lb-totop]');function upd(){if(t)t.classList.toggle('show',window.scrollY>600);}window.addEventListener('scroll',upd,{passive:true});upd();if(t)t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();</script>
 </body>
 </html>
