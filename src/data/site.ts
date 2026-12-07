@@ -9,7 +9,7 @@ export const SITE = {
     `ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。Freecash・ワラウ・ハピタス・モッピー・TikTok・サンポなど全${SERVICES.length}サービス＋その他に対応。使いたいコードを探したり、自分のコードを載せたりできます。`,
   dateModified: '2026-12-06',
   gaMeasurementId: 'G-8BB8V3DRW8',
-  xAccount: 'https://x.com/pppppuririn',
+  xAccount: 'https://x.com/Boukansaizin000',
   hubUrl: 'https://mea-poikatsu.github.io/poinavia/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=footer',
   gameUrl: 'https://mea-poikatsu.github.io/poigamequest/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=footer',
 } as const;
