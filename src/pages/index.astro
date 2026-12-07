@@ -142,7 +142,6 @@ function codeClass(code: string, isUrl: boolean): string {
                   <h3><a href={`${base}/service/${s.slug}/`}>{s.name}の掲示板</a></h3>
                   <span class="benefit">{s.benefit}</span>
                   <span class="lb-chips"><span>{s.deadline ? `期限：${s.deadline}` : '期限は板で確認'}</span>{s.verified && <span>確認日 {s.verified}</span>}</span>
-                  {s.deadline && <p class="blurb">期限：{s.deadline}</p>}
                   <p class="blurb">{s.blurb}</p>
                   <div class="op-code-block">
                     <span class="op-code-label">{labelText}</span>
