@@ -54,12 +54,12 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="wrap">
-    <p class="breadcrumb"><a href={`${base}/`}>{SITE.name}</a> ＞ ルール・FAQ</p>
+    <p class="breadcrumb cp-breadcrumb"><a href={`${base}/`}>{SITE.name}</a> ＞ ルール・FAQ</p>
     <h1>ルール・FAQ 📝</h1>
 
-    <section class="panel" id="cp-rules">
+    <section class="panel cp-card" id="cp-rules">
       <h2>掲示板のお約束 📝</h2>
-      <ul class="rule-list">
+      <ul class="rule-list cp-news-list">
         <li>投稿できるのは、この掲示板で紹介している{SERVICE_COUNT}サービスの紹介コードと、「その他」から投稿するそれ以外のサービスの紹介コードです。</li>
         <li>URLの投稿は禁止です（URLスパム防止のため）。紹介コードだけを載せてください。ただし楽天モバイルなど紹介リンク型のサービスは、コード欄に紹介リンクを貼れます。</li>
         <li>メールアドレス・電話番号などの個人情報は絶対に載せないでください。</li>
@@ -71,9 +71,9 @@ const jsonLd = {
       </ul>
     </section>
 
-    <section class="panel" id="cp-posting">
+    <section class="panel cp-card" id="cp-posting">
       <h2>投稿のしかた</h2>
-      <ol class="rule-list">
+      <ol class="rule-list cp-news-list">
         <li>投稿フォームでサービスを選びます。</li>
         <li>紹介コードを入力します（表示名と一言コメントは任意です）。</li>
         <li>「投稿する」を押すと、すぐに一覧へ表示されます（即時公開）。</li>
@@ -84,7 +84,7 @@ const jsonLd = {
     <section id="cp-faq">
       <h2>よくある質問 ❓</h2>
       {faqs.map((f) => (
-        <details class="faq-item">
+        <details class="faq-item cp-faq">
           <summary>Q. {f.q}</summary>
           <p>{f.a}</p>
         </details>
