@@ -51,7 +51,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
     blogSlug: "tiktok",
     benefit: "6,000円分",
     operatorCode: "284097117",
-    operatorUrl: "https://www.tiktok.com/d/2/ZS9f73DUaTHEE-3fczb/",
+    operatorUrl: "https://www.tiktok.com/d/2/ZS95eXT2BVYrj-ifnut/",
     blurb: "世界中で人気のショート動画アプリ。新規登録で報酬獲得チャンス。",
   },
   "tiktok-lite": {
@@ -59,7 +59,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
     blogSlug: "tiktok-lite",
     benefit: "1,400円分",
     operatorCode: "890270647",
-    operatorUrl: "https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/",
+    operatorUrl: "https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/",
     blurb: "TikTokの軽量版。動画視聴などでコツコツポイントが貯まります。",
   },
   orikuji: {

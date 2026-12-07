@@ -203,7 +203,7 @@ export const SERVICES: Service[] = [
     deadline: null,
     verified: '2026-11-24',
     operatorCode: '284097117',
-    operatorUrl: 'https://www.tiktok.com/d/2/ZS9f73DUaTHEE-3fczb/',
+    operatorUrl: 'https://www.tiktok.com/d/2/ZS95eXT2BVYrj-ifnut/',
     blurb: '世界中で人気のショート動画アプリ。新規登録で報酬獲得チャンス。',
     intro: [
       'TikTokは世界中で人気のショート動画アプリです。新規登録＋条件達成で最大6,000円分の報酬獲得チャンスがあります。',
@@ -226,7 +226,7 @@ export const SERVICES: Service[] = [
     deadline: null,
     verified: '2026-11-24',
     operatorCode: '890270647',
-    operatorUrl: 'https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/',
+    operatorUrl: 'https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/',
     blurb: 'TikTokの軽量版。動画視聴などでコツコツポイントが貯まります。',
     intro: [
       'TikTok LiteはTikTokの軽量版アプリです。動画視聴などでコツコツポイントが貯まる、ポイ活向きのアプリで、本家TikTokと両方登録するのもOKです。',
