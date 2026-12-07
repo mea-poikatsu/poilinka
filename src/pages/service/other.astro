@@ -35,22 +35,22 @@ const jsonLd = [
 
 <BaseLayout title={title} description={description} canonicalPath={`/service/${OTHER_SLUG}/`} jsonLd={jsonLd}>
   <div class="wrap">
-    <p class="breadcrumb">
+    <p class="breadcrumb cp-breadcrumb">
       <a href={`${base}/`}>{SITE.name}</a> ＞ {OTHER_NAME}の紹介コード掲示板
     </p>
 
-    <p class="pr-note">
+    <p class="pr-note cp-notice">
       ※このページはPRを含みます。運営者（メア）の紹介コード・リンク経由で登録し条件を満たすと、メアに紹介報酬が支払われる場合があります。あなたの特典が減ることはありません。くわしくは<a href={`${base}/ad-disclosure/`}>広告・紹介報酬に関する表記</a>を見てね。
     </p>
 
-    <section class="board-head">
+    <section class="board-head cp-page-head">
       <span class="tape"></span>
       <img class="other-visual" src={`${base}/images/hero-board.jpg`} alt="コルクボードに付箋と写真を貼ったPOILINKAのイメージ" width="1600" height="841" loading="lazy" />
       <h1>{OTHER_NAME}の紹介コード掲示板</h1>
       <p>
         この板は、POILINKAで紹介している{SERVICE_COUNT}サービス以外のサービスの紹介コードを、サービス名の自由記入つきで投稿できる板です。使いたいコードを探すのも、自分のコードを載せるのもOK♪
       </p>
-      <div class="other-steps">
+      <div class="other-steps cp-steps">
         <div class="other-step"><b>1</b><span>サービス名で投稿を探す</span></div>
         <div class="other-step"><b>2</b><span>コードをコピーして登録時に入力する</span></div>
         <div class="other-step"><b>3</b><span>自分のコードもサービス名つきで投稿する</span></div>
@@ -58,11 +58,11 @@ const jsonLd = [
       <style>.other-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);display:block;margin-bottom:14px}.other-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:12px}.other-step{background:#fffdf7;border:1.5px dashed rgba(111,69,37,.55);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 6px rgba(80,50,20,.18)}.other-step b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#0d9f8a;color:#fff;display:flex;align-items:center;justify-content:center}.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}.other-card{background:#fffdf7;border:1.5px solid rgba(111,69,37,.35);border-radius:10px;padding:10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 6px rgba(80,50,20,.15)}.other-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:6px}.other-card span{color:#0a7d6c;font-weight:700;font-size:12.5px}</style>
     </section>
 
-    <section class="paper" aria-label="掲載サービスの掲示板一覧">
+    <section class="paper cp-card" aria-label="掲載サービスの掲示板一覧">
       <h2>掲載{SERVICE_COUNT}サービスの掲示板</h2>
-      <div class="other-grid">
+      <div class="other-grid cp-grid">
         {SERVICES.map((s) => (
-          <a class="other-card" href={`${base}/service/${s.slug}/`}>
+          <a class="other-card cp-card" href={`${base}/service/${s.slug}/`}>
             <img src={`${base}/images/tiles/${s.slug}.webp`} alt={`${s.name}のイメージ`} width="320" height="180" loading="lazy" />
             <b>{s.name}の掲示板</b>
             <span>{s.benefit}</span>
@@ -71,19 +71,19 @@ const jsonLd = [
       </div>
     </section>
 
-    <section class="op-card cta-card">
+    <section class="op-card cta-card cp-card cp-cta-bar">
       <span class="pin"></span>
       <h2>ほかのサービスの紹介コードも探すなら 🎁</h2>
       <p>{SERVICE_COUNT}サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
-      <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
-      <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
+      <p><a class="btn cp-cta" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
+      <p class="section-note cp-notice">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
     </section>
 
     <BoardApp fixedService={OTHER_SLUG} />
 
-    <section class="paper">
+    <section class="paper cp-card">
       <h2>ほかのサービスの掲示板 <span class="deco">🎀</span></h2>
-      <div class="board-chips">
+      <div class="board-chips cp-chip-row">
         {SERVICES.map((s) => (
           <a href={`${base}/service/${s.slug}/`}>{s.name}</a>
         ))}
@@ -93,15 +93,15 @@ const jsonLd = [
 
     <AdSlot position="first" />
 
-    <section class="op-card cta-card">
+    <section class="op-card cta-card cp-card cp-cta-bar">
       <span class="pin"></span>
       <h2>ポイ活の紹介コードまとめ 🎁</h2>
       <p>{SERVICE_COUNT}サービスの紹介コードと特典は、ポイ活の総合ポータル<strong>「POINAVIA（ポイナビア）」</strong>にまとめています。</p>
-      <p><a class="btn" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
-      <p class="section-note">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
+      <p><a class="btn cp-cta" href={SITE.hubUrl} target="_blank" rel="noopener">POINAVIAで紹介コードを見る</a></p>
+      <p class="section-note cp-notice">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
     </section>
 
     <p class="article-meta">最終更新日：{dateModified}</p>
-    <p class="section-note">公式との更新が遅れ異なる情報もございます。</p>
+    <p class="section-note cp-notice">公式との更新が遅れ異なる情報もございます。</p>
   </div>
 </BaseLayout>
