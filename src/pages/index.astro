@@ -35,6 +35,9 @@ const unassigned = SERVICES.filter((s) => !seenSlugs.has(s.slug));
 if (unassigned.length > 0) SHELVES.push({ title: 'その他の掲載サービス', services: unassigned });
 const SERVICE_COUNT = SERVICES.length;
 const dateModified = [SITE.dateModified, CANON_UPDATED].filter(Boolean).sort().at(-1);
+const DEADLINE_SERVICES = SERVICES.filter((s) => s.deadline);
+const pageTitle = `ポイ活紹介コード掲示板｜全${SERVICE_COUNT}サービスの特典・期限｜${SITE.name}`;
+const pageDescription = `ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板。全${SERVICE_COUNT}サービスの板で、登録者特典・期限・確認日・コードの使い方を確認できます。使いたいコードを探したり、自分のコードを載せたりできます。`;
 
 const GARLAND_COLORS = ['#f66', '#f9a826', '#0d9f8a', '#5b8def', '#e77cd4', '#7bc950', '#ff8a5c'];
 const garland = Array.from({ length: 18 }, (_, i) => GARLAND_COLORS[i % GARLAND_COLORS.length]);
@@ -46,7 +49,7 @@ const jsonLd = {
   name: SITE.name,
   alternateName: 'ポイリンカ',
   url: SITE.siteUrl + '/',
-  description: SITE.description,
+  description: pageDescription,
   inLanguage: 'ja',
 };
 
@@ -59,7 +62,8 @@ function codeClass(code: string, isUrl: boolean): string {
 ---
 
 <BaseLayout
-  title={`${SITE.name}｜ポイ活紹介コード掲示板`}
+  title={pageTitle}
+  description={pageDescription}
   canonicalPath="/"
   jsonLd={jsonLd}
 >
@@ -76,10 +80,11 @@ function codeClass(code: string, isUrl: boolean): string {
         </figure>
         <div class="hero-note">
           <span class="pin"></span>
-          <h1>ポイ活の紹介コード、<br />みんなで貼り合う掲示板</h1>
+          <h1>ポイ活紹介コード掲示板<br />全{SERVICE_COUNT}サービスの特典・期限つき</h1>
           <p>
-            POILINKA（ポイリンカ）は、ポイ活の紹介コード・招待コードを、みんなで投稿し合える掲示板だよ♪
-            使いたいコードを探すのも、自分のコードを載せるのもOK。対応は全{SERVICE_COUNT}サービス＋その他、投稿はすぐに公開されます。
+            結論：POILINKA（ポイリンカ）は、ポイ活の紹介コード・招待コードをみんなで投稿し合える掲示板です。
+            全{SERVICE_COUNT}サービスの板で登録者特典・期限・確認日・コードの使い方を確認でき、使いたいコードを探すのも、自分のコードを載せるのもOKです。
+            期限が定められているのは{DEADLINE_SERVICES.map((s) => s.name).join('・')}の{DEADLINE_SERVICES.length}件で、各板に期限と確認日を載せています。
           </p>
           <p>コードはサービスごとの「板」に分かれているよ。まずは入りたい板を選んでね。</p>
           <div class="cta-row">
