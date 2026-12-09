@@ -15,3 +15,29 @@ input,textarea,select{max-width:100%}
 .cta-row{flex-wrap:wrap}
 @media(max-width:640px){.cp-grid{grid-template-columns:1fr!important}h1{font-size:clamp(24px,7vw,34px)!important}.main-nav{display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;gap:6px 14px!important}.main-nav a{white-space:nowrap}}
 @media(min-width:641px){.cp-service-visual,.other-visual{display:block!important;width:min(560px,100%)!important;height:auto!important;max-height:420px!important;object-fit:contain!important;margin-inline:auto!important}}
+
+/* S03 app-visual isolated (2026-12-09): 7 parts, scoped by body.s03-app-visual from BaseLayout. Existing cp-tabbar restyled, no duplicate nav. */
+html body.s03-app-visual{--app-main:#0f766e;--app-main2:#22c55e;--app-soft:#e6f7f2;--app-bg:#f3fbf8;padding-bottom:110px;background:var(--app-bg)}
+/* 1 bottom fixed nav: existing .cp-tabbar floating */
+html body.s03-app-visual .cp-tabbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;background:rgba(255,255,255,.96);border:1px solid #e5e5e5;border-radius:24px;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+html body.s03-app-visual .cp-tabbar a,html body.s03-app-visual .cp-tabbar button{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:16px;background:transparent;color:#555;font:inherit;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer;padding:6px 2px}
+html body.s03-app-visual .cp-tabbar .cp-tab-cta{background:linear-gradient(135deg,var(--app-main),var(--app-main2));color:#fff}
+html body.s03-app-visual .lb-totop{bottom:calc(104px + env(safe-area-inset-bottom))}
+/* 2 rounded cards */
+html body.s03-app-visual .cp-card,html body.s03-app-visual .paper,html body.s03-app-visual .note,html body.s03-app-visual .cp-tile,html body.s03-app-visual .cp-panel{border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.07)}
+/* 3 large buttons / chips / FAQ */
+html body.s03-app-visual .btn,html body.s03-app-visual .cp-cta,html body.s03-app-visual .copy-btn,html body.s03-app-visual .enter,html body.s03-app-visual .cp-faq-q,html body.s03-app-visual .theme-toggle,html body.s03-app-visual .lb-share a,html body.s03-app-visual .lb-share button,html body.s03-app-visual .cp-subnav a,html body.s03-app-visual .main-nav a,html body.s03-app-visual .foot-nav a{min-height:52px;display:inline-flex;align-items:center;justify-content:center}
+html body.s03-app-visual .lb-shelf-tabs button,html body.s03-app-visual .lb-chips button,html body.s03-app-visual .cp-chip-row button,html body.s03-app-visual .lb-filter button{min-height:52px!important;border-radius:999px}
+html body.s03-app-visual .cp-faq-q{width:100%;text-align:left;justify-content:flex-start}
+/* 4 search bar */
+html body.s03-app-visual input[type="search"]{min-height:52px;border-radius:22px;padding:12px 16px;font-size:16px}
+/* 5 hero + stats (existing hero, values unchanged) */
+html body.s03-app-visual .hero,html body.s03-app-visual .cp-hero,html body.s03-app-visual .cp-page-head{border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--app-main) 16%,#fff),color-mix(in srgb,var(--app-main2) 14%,#fff));box-shadow:0 16px 36px rgba(15,118,110,.16)}
+/* 6 site main part: board talk-list cards + steps */
+html body.s03-app-visual .note{border-radius:24px}
+html body.s03-app-visual .steps .step,html body.s03-app-visual .cp-steps .step{border-radius:24px;min-height:52px}
+html body.s03-app-visual .cp-tablewrap,html body.s03-app-visual .table-scroll{overflow-x:auto;max-width:100%}
+html body.s03-app-visual .cp-table{min-width:0!important;width:100%}
+/* 7 color */
+html body.s03-app-visual .cp-cta,html body.s03-app-visual .btn{background:linear-gradient(135deg,var(--app-main),var(--app-main2));color:#fff}
+@media(min-width:760px){html body.s03-app-visual .cp-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}}
