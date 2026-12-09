@@ -329,8 +329,10 @@ const base = '/poilinka';
     const searchForm = document.getElementById('search-form') as HTMLFormElement;
     const searchState = document.getElementById('search-state') as HTMLElement;
     const searchWord = document.getElementById('search-word') as HTMLElement;
+    const gaSend = (name: string, params: Record<string,string>) => { try { const w = window as unknown as { gtag?: (t:string,n:string,p:Record<string,string>)=>void }; if (typeof w.gtag === 'function') w.gtag('event', name, params); } catch {} };
     searchForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      gaSend('search', { site_id: 's03', page_type: 'board' });
       const q = (document.getElementById('search-q') as HTMLInputElement).value.trim();
       searchQuery = q;
       searchState.hidden = !q;
@@ -461,6 +463,7 @@ const base = '/poilinka';
           const errBody = await res.json().catch(() => ({}));
           throw Object.assign(new Error(errBody.message || 'insert failed'), errBody);
         }
+        gaSend('board_submit', { site_id: 's03', page_type: 'board', form_type: 'post' });
         localStorage.setItem('keijiban-last-post', String(Date.now()));
         formOk.hidden = false;
         form.reset();
@@ -516,6 +519,7 @@ const base = '/poilinka';
           }),
         });
         if (!res.ok) throw new Error('report failed');
+        gaSend('report_submit', { site_id: 's03', page_type: 'board', form_type: 'report' });
         dialog.close();
         alert('通報を受け付けました。運営が確認します。ありがとうございました。');
       } catch {
