@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/core-parts.css';
+import '../styles/s03-visual.css';
 import { SITE } from '../data/site';
 import AdSlot from '../components/AdSlot.astro';
 import PartsLayer from '../components/PartsLayer.astro';
@@ -26,6 +27,9 @@ const {
 const canonical = SITE.siteUrl + canonicalPath;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : SITE.siteUrl + ogImage;
 const base = '/poilinka';
+const s03Accents: Record<string,string> = {"/": "#0f766e", "/service/airwallet/": "#0ea5e9", "/service/butamaru/": "#e11d48", "/service/dips/": "#65a30d", "/service/ecnavi/": "#0284c7", "/service/freecash/": "#16a34a", "/service/gendama/": "#059669", "/service/hapitas/": "#d97706", "/service/mercari/": "#ff0211", "/service/moppy/": "#dc2626", "/service/orikuji/": "#db2777", "/service/other/": "#0f766e", "/service/paypay/": "#e60012", "/service/pointtown/": "#7c3aed", "/service/pokekatsu/": "#2563eb", "/service/rakuten-mobile/": "#bf0000", "/service/sampo/": "#0891b2", "/service/tiktok/": "#111827", "/service/tiktok-lite/": "#374151", "/service/warau/": "#ea580c", "/ad-disclosure/": "#d97706", "/privacy/": "#0284c7", "/rules/": "#0f766e", "/terms/": "#7c3aed", "/404.html": "#e11d48"};
+const s03Accent = s03Accents[canonicalPath] ?? '#0f766e';
+
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -42,7 +46,7 @@ const organizationLd = {
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang="ja" style={`--s03-accent:${s03Accent}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
