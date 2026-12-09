@@ -41,3 +41,5 @@ html body.s03-app-visual .cp-table{min-width:0!important;width:100%}
 /* 7 color */
 html body.s03-app-visual .cp-cta,html body.s03-app-visual .btn{background:linear-gradient(135deg,var(--app-main),var(--app-main2));color:#fff}
 @media(min-width:760px){html body.s03-app-visual .cp-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}}
+html body.s03-app-visual .cp-tabbar{bottom:calc(12px + env(safe-area-inset-bottom))}
+html body.s03-app-visual [data-cpl].cp-notice{bottom:calc(98px + env(safe-area-inset-bottom))}
