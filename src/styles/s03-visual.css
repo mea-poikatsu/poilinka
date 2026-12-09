@@ -1,0 +1,17 @@
+/* S03 visual parts (stage1-4 PASS prep, 2026-12-09). Accent set per page in BaseLayout. */
+:root{--s03-accent:#0f766e}
+*{box-sizing:border-box}
+img,iframe{max-width:100%}
+body{overflow-x:hidden}
+.cp-card,.paper{border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.10);border-top:5px solid var(--s03-accent)}
+.cp-page-head,.hero{border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--s03-accent) 13%,transparent),transparent 65%)}
+main p,main li{line-height:1.85}
+main h2{border-left:6px solid var(--s03-accent);padding-left:10px}
+.btn,.cp-cta{border-radius:999px}
+section{scroll-margin-top:84px}
+input,textarea,select{max-width:100%}
+.main-nav{max-width:100%;overflow-x:auto}
+.cp-table{display:block;max-width:100%;overflow-x:auto}
+.cta-row{flex-wrap:wrap}
+@media(max-width:640px){.cp-grid{grid-template-columns:1fr!important}h1{font-size:clamp(24px,7vw,34px)!important}.main-nav{display:flex!important;flex-wrap:wrap!important;overflow-x:visible!important;gap:6px 14px!important}.main-nav a{white-space:nowrap}}
+@media(min-width:641px){.cp-service-visual,.other-visual{display:block!important;width:min(560px,100%)!important;height:auto!important;max-height:420px!important;object-fit:contain!important;margin-inline:auto!important}}
