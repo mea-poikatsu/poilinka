@@ -56,9 +56,9 @@ html body.s03-app-visual .hero .hero-note h1{font-size:clamp(26px,7.4vw,36px)}
 @media(max-width:640px){html body.s03-app-visual .brand-logo{height:50px}html body.s03-app-visual .hero,html body.s03-app-visual .cp-hero{border-width:5px}}
 
 /* Post-publish visual fix isolated (2026-12-10): compact notice, anchor offset, larger logo */
-html body.s03-app-visual [data-cpl].cp-notice{left:12px;right:auto;width:min(340px,calc(100vw - 24px));max-width:calc(100vw - 24px);bottom:calc(98px + env(safe-area-inset-bottom));z-index:97;padding:8px 8px 8px 14px;border-radius:18px}
+html body.s03-app-visual [data-cpl].cp-notice{left:12px;right:auto;width:min(300px,calc(100vw - 84px));max-width:calc(100vw - 84px);bottom:calc(98px + env(safe-area-inset-bottom));z-index:97;padding:8px 8px 8px 14px;border-radius:18px}
 html body.s03-app-visual [data-cpl].cp-notice button{width:44px;min-width:44px;min-height:44px;position:relative;z-index:98;pointer-events:auto}
-html body.s03-app-visual .lb-totop{bottom:calc(176px + env(safe-area-inset-bottom));z-index:96}
+html body.s03-app-visual .lb-totop{bottom:calc(98px + env(safe-area-inset-bottom));z-index:96}
 html body.s03-app-visual .lb-share{margin-bottom:calc(28px + env(safe-area-inset-bottom))}html body.s03-app-visual{padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 html body.s03-app-visual #boards,html body.s03-app-visual #howto,html body.s03-app-visual section[id]{scroll-margin-top:168px}
 html body.s03-app-visual .brand-logo{height:clamp(60px,15vw,72px);max-width:min(66vw,264px)}
