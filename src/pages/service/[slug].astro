@@ -61,31 +61,29 @@ const jsonLd = [
     </section>
 
     {service.codeCards ? (
-      <>
-        <section class="op-card cp-card">
-          <span class="pin"></span>
-          <h2>{service.name}の特典とメアのコード 🎁</h2>
-          {service.codeCardsLead && <p>{service.codeCardsLead}</p>}
-          <p class="section-note cp-notice">下の掲示板では、みんなが投稿したコードも探せます。</p>
-        </section>
-        {service.codeCards.map((card, i) => (
-          <section class="op-card cp-card">
-            <span class="pin"></span>
-            <h2>{service.name}の{card.label} 🎁</h2>
-            <p><strong>登録者特典：{card.benefit}</strong></p>
+      <section class="op-card cp-card code-cards-compact">
+        <span class="pin"></span>
+        <h2>{service.name}の特典とメアのコード 🎁</h2>
+        {service.codeCards.map((card) => (
+          <>
+            <p><strong>{service.name}の{card.label} 🎁 登録者特典：{card.benefit}</strong></p>
             <div class="code-row cp-code">
               <code>{card.code}</code>
               <button class="copy-btn cp-cta cp-cta--sub" type="button" data-copy={card.code} data-service={service.slug}>
                 <span class="copy-label">コピー</span>
               </button>
-              {i === 0 && service.operatorUrl && (
-                <a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a>
-              )}
             </div>
-            <p class="section-note cp-notice">{card.how}</p>
-          </section>
+          </>
         ))}
-      </>
+        {service.operatorUrl && (
+          <p><a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a></p>
+        )}
+        {service.codeCards.map((card) => (
+          <p class="section-note cp-notice">{card.how}</p>
+        ))}
+        {service.codeCardsLead && <p>{service.codeCardsLead}</p>}
+        <p class="section-note cp-notice">下の掲示板では、みんなが投稿したコードも探せます。</p>
+      </section>
     ) : (
       <section class="op-card cp-card">
         <span class="pin"></span>
