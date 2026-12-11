@@ -82,6 +82,7 @@ const jsonLd = [
     <section class="paper cp-card" aria-label="POINAVIAの詳細ページ">
       <h2>{service.name}の特典・条件を詳しく見る</h2>
       <p>紹介コード・特典額・条件・期限・確認日は、総合ポータルPOINAVIAの{service.name}詳細ページにまとめています。</p>
+      {service.slug === 'hapitas' && <p hidden style="display:none" aria-hidden="true" data-kanshasai-notice data-hide-after="2026-12-16T00:00:00+09:00">12月15日まで秋の特別大感謝祭（エントリー必須）。詳しくは<a href="https://mea-poikatsu.github.io/poinavia/service/hapitas/#kanshasai">POINAVIAのハピタス詳細</a>へ。<script is:inline>(function(){var e=document.currentScript&&document.currentScript.parentElement;if(!e)return;var t=Date.parse('2026-12-16T00:00:00+09:00');var timer=0;function h(){e.hidden=true;e.style.display='none';e.setAttribute('aria-hidden','true');}function c(){clearTimeout(timer);var d=t-Date.now();if(d<=0){h();return;}e.hidden=false;e.style.display='';e.removeAttribute('aria-hidden');timer=setTimeout(c,Math.min(d,2147483647));}window.addEventListener('pageshow',c);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c();});window.addEventListener('focus',c);c();})();</script></p>}
       <p><a class="btn cp-cta" href={`https://mea-poikatsu.github.io/poinavia/service/${service.slug}/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=board-detail`} target="_blank" rel="noopener">POINAVIAの{service.name}詳細ページへ →</a></p>
     </section>
 
