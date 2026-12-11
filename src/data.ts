@@ -33,7 +33,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   hapitas: {
     slug: "hapitas",
     blogSlug: "hapitas",
-    benefit: "2,300円分",
+    benefit: "2,400円分",
     operatorCode: "INXAHV",
     operatorUrl: "https://hapitas.jp/appinvite?i=26164523",
     blurb: "お買い物やサービス利用で貯まるポイントサイト。1P＝1円。",
