@@ -13,14 +13,14 @@ const SHELF_DEFS: { title: string; slugs: string[] }[] = [
   { title: 'ポイントサイトの棚', slugs: ['freecash', 'warau', 'hapitas', 'moppy', 'ecnavi', 'pointtown', 'gendama'] },
   {
     title: '動画・歩数・ゲームアプリの棚',
-    slugs: ['tiktok', 'tiktok-lite', 'orikuji', 'pokekatsu', 'sampo', 'butamaru', 'dips'],
+    slugs: ['tiktok', 'tiktok-lite', 'orikuji', 'pokekatsu', 'sampo', 'butamaru', 'dips', 'usapo', 'trima', 'npopo'],
   },
   { title: 'お金・決済・フリマの棚', slugs: ['rakuten-mobile', 'mercari', 'paypay', 'airwallet'] },
 ];
 const NOTE_COLORS: Record<string, string> = {
   freecash: 'c3', warau: 'c2', hapitas: 'c4', moppy: 'c5', ecnavi: 'c6', pointtown: 'c1', gendama: 'c3',
   tiktok: 'c2', 'tiktok-lite': 'c4', orikuji: 'c5', pokekatsu: 'c6', sampo: 'c1', butamaru: 'c3', dips: 'c2',
-  'rakuten-mobile': 'c4', mercari: 'c2', paypay: 'c5', airwallet: 'c3',
+  'rakuten-mobile': 'c4', mercari: 'c2', paypay: 'c5', airwallet: 'c3', usapo: 'c5', trima: 'c6', npopo: 'c1',
 };
 const seenSlugs = new Set<string>();
 const SHELVES = SHELF_DEFS.map((d) => ({
