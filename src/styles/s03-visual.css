@@ -63,3 +63,10 @@ html body.s03-app-visual .lb-share{margin-bottom:calc(28px + env(safe-area-inset
 html body.s03-app-visual #boards,html body.s03-app-visual #howto,html body.s03-app-visual section[id]{scroll-margin-top:168px}
 html body.s03-app-visual .brand-logo{height:clamp(60px,15vw,72px);max-width:min(66vw,264px)}
 @media(max-width:640px){html body.s03-app-visual .brand-logo{height:62px}html body.s03-app-visual #boards,html body.s03-app-visual #howto,html body.s03-app-visual section[id]{scroll-margin-top:176px}}
+/* 2026-12-12 全ページ縦潰れ修正: cp-cta-bar(sticky横並びバー)がCTAカード全体に掛かり見出し・特典・ボタン・注記が横並びで潰れていた。カードは縦積みに戻す */
+html body.s03-app-visual .cta-card.cp-cta-bar{position:relative;bottom:auto;z-index:auto;display:block;padding:clamp(18px,5.6vw,22px) clamp(14px,4.58vw,18px) 16px;background:var(--note1,#fff3a6);border-top:5px solid var(--s03-accent,#0f766e)}
+html body.s03-app-visual .cta-card.cp-cta-bar h2,html body.s03-app-visual .cta-card.cp-cta-bar p{width:auto;max-width:100%}
+html body.s03-app-visual .cta-card.cp-cta-bar .btn{white-space:nowrap;width:auto;max-width:100%}
+html body.s03-app-visual .section-note.cp-notice{border:0;background:transparent;padding:0}
+html{scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+html body.s03-app-visual #board-form{scroll-margin-bottom:calc(190px + env(safe-area-inset-bottom))}
