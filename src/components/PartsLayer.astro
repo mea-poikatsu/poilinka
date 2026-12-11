@@ -183,12 +183,19 @@ const faqs = [
         var bar = document.querySelector('[data-cp-progress]');
         var notice = document.querySelector('[data-cp-notice]');
         var dismissed = false;
+        var formNear = false;
         function upd() {
           var y = window.scrollY || 0;
           var d = document.documentElement;
           var max = d.scrollHeight - d.clientHeight;
           if (bar) bar.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
-          if (notice) notice.hidden = dismissed || y < 420;
+          if (notice) notice.hidden = dismissed || formNear || y < 420;
+        }
+        var boardForm = document.getElementById('board-form');
+        if (boardForm && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { formNear = es.some(function (e) { return e.isIntersecting; }); upd(); }, { rootMargin: '0px 0px -40% 0px' }).observe(boardForm);
+          boardForm.addEventListener('focusin', function () { formNear = true; upd(); });
+          boardForm.addEventListener('focusout', function () { setTimeout(upd, 300); });
         }
         window.addEventListener('scroll', upd, { passive: true }); upd();
         var nc = document.querySelector('[data-cp-notice-close]');
