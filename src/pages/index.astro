@@ -154,6 +154,9 @@ function codeClass(code: string, isUrl: boolean): string {
                     <button type="button" class="copy-btn cp-cta cp-cta--sub" data-copy={s.operatorCode} data-service={s.slug}>
                       <span class="copy-label">コピー</span>
                     </button>
+                    {s.slug === 'dips' && (
+                      <span class="op-code-label">友達コード <code>9RNR7N</code>（高級肥料5個＋コイン10枚、コインは2026-12-31まで）</span>
+                    )}
                   </div>
                   <a class="enter" href={`${base}/service/${s.slug}/`}>板へ入る →</a>
                 </div>
