@@ -58,6 +58,8 @@ const jsonLd = [
       <style>.other-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);display:block;margin-bottom:14px}.other-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:12px}.other-step{background:#fffdf7;border:1.5px dashed rgba(111,69,37,.55);border-radius:10px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 6px rgba(80,50,20,.18)}.other-step b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#0d9f8a;color:#fff;display:flex;align-items:center;justify-content:center}.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr));gap:10px}.other-card{background:#fffdf7;border:1.5px solid rgba(111,69,37,.35);border-radius:10px;padding:10px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 6px rgba(80,50,20,.15)}.other-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:6px}.other-card span{color:#0a7d6c;font-weight:700;font-size:12.5px}</style>
     </section>
 
+    <BoardApp fixedService={OTHER_SLUG} />
+
     <section class="paper cp-card" aria-label="掲載サービスの掲示板一覧">
       <h2>掲載{SERVICE_COUNT}サービスの掲示板</h2>
       <div class="other-grid cp-grid">
@@ -79,7 +81,6 @@ const jsonLd = [
       <p class="section-note cp-notice">運営者（メア）の紹介コード・リンクを、サービスごとに載せています。</p>
     </section>
 
-    <BoardApp fixedService={OTHER_SLUG} />
 
     <section class="paper cp-card">
       <h2>ほかのサービスの掲示板 <span class="deco">🎀</span></h2>
