@@ -54,61 +54,16 @@ const jsonLd = [
       <a href={`${base}/`}>{SITE.name}</a> ＞ {service.name}の紹介コード掲示板
     </p>
 
-    <section class="board-head cp-page-head" id="cp-benefit">
-      <span class="tape"></span>
-      <h1>{service.name}の紹介コード掲示板</h1>
-      <div class="cp-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
-    </section>
-
-    {service.codeCards ? (
-      <section class="op-card cp-card code-cards-compact">
-        <span class="pin"></span>
-        <h2>{service.name}の特典とメアのコード 🎁</h2>
-        {service.codeCards.map((card) => (
-          <>
-            <p><strong>{service.name}の{card.label} 🎁 登録者特典：{card.benefit}</strong></p>
-            <div class="code-row cp-code">
-              <code>{card.code}</code>
-              <button class="copy-btn cp-cta cp-cta--sub" type="button" data-copy={card.code} data-service={service.slug}>
-                <span class="copy-label">コピー</span>
-              </button>
-            </div>
-          </>
-        ))}
-        {service.operatorUrl && (
-          <p><a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a></p>
-        )}
-        {service.codeCards.map((card) => (
-          <p class="section-note cp-notice">{card.how}</p>
-        ))}
-        {service.codeCardsLead && <p>{service.codeCardsLead}</p>}
-        <p class="section-note cp-notice">下の掲示板では、みんなが投稿したコードも探せます。</p>
-      </section>
-    ) : (
-      <section class="op-card cp-card">
-        <span class="pin"></span>
-        <h2>{service.name}の特典とメアの{codeLabel} 🎁</h2>
-        <div class="code-row cp-code">
-          <code>{service.operatorCode}</code>
-          <button class="copy-btn cp-cta cp-cta--sub" type="button" data-copy={service.operatorCode} data-service={service.slug}>
-            <span class="copy-label">コピー</span>
-          </button>
-          {service.operatorUrl && (
-            <a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a>
-          )}
-        </div>
-        <p class="section-note cp-notice">上のコードは運営者（メア）の{codeLabel}です。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
-      </section>
-    )}
-
     <p class="pr-note cp-notice">
       ※このページはPRを含みます。運営者（メア）の紹介コード・リンク経由で登録し条件を満たすと、メアに紹介報酬が支払われる場合があります。あなたの特典が減ることはありません。くわしくは<a href={`${base}/ad-disclosure/`}>広告・紹介報酬に関する表記</a>を見てね。
     </p>
 
-    <section class="board-head cp-page-head" aria-label="サービス紹介">
+    <section class="board-head cp-page-head" id="cp-benefit">
       <span class="tape"></span>
       <img class="cp-service-visual" src={`${base}/images/tiles/${service.slug}.webp`} alt={`${service.name}のイメージ`} width="800" height="600" loading="lazy" />
       <style>.cp-service-visual{object-fit:contain;width:100%;max-width:100%;height:auto;border-radius:6px;border:6px solid #fffdf7;box-sizing:border-box;box-shadow:0 3px 9px rgba(80,50,20,.3);transform:rotate(-.4deg);display:block;margin-bottom:14px}.cp-cond-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cp-cond-chips span{font-size:12px;font-weight:800;border:1.5px dashed rgba(111,69,37,.55);border-radius:999px;padding:6px 11px;background:#FFFDF7;color:#3d2c1e}</style>
+      <h1>{service.name}の紹介コード掲示板</h1>
+      <div class="cp-cond-chips"><span>特典：{service.benefit}</span><span>{service.deadline ? `期限：${service.deadline}` : '期限：期限の定めなし'}</span><span>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</span></div>
       <p>{conclusion}</p>
       {service.intro.map((p) => <p>{p}</p>)}
     </section>
@@ -130,6 +85,49 @@ const jsonLd = [
       {service.slug === 'hapitas' && <p hidden style="display:none" aria-hidden="true" data-kanshasai-notice data-hide-after="2026-12-16T00:00:00+09:00">12月15日まで秋の特別大感謝祭（エントリー必須）。詳しくは<a href="https://mea-poikatsu.github.io/poinavia/service/hapitas/#kanshasai">POINAVIAのハピタス詳細</a>へ。<script is:inline>(function(){var e=document.currentScript&&document.currentScript.parentElement;if(!e)return;var t=Date.parse('2026-12-16T00:00:00+09:00');var timer=0;function h(){e.hidden=true;e.style.display='none';e.setAttribute('aria-hidden','true');}function c(){clearTimeout(timer);var d=t-Date.now();if(d<=0){h();return;}e.hidden=false;e.style.display='';e.removeAttribute('aria-hidden');timer=setTimeout(c,Math.min(d,2147483647));}window.addEventListener('pageshow',c);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c();});window.addEventListener('focus',c);c();})();</script></p>}
       <p><a class="btn cp-cta" href={`https://mea-poikatsu.github.io/poinavia/service/${service.slug}/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=board-detail`} target="_blank" rel="noopener">POINAVIAの{service.name}詳細ページへ →</a></p>
     </section>
+
+    {service.codeCards ? (
+      <>
+        <section class="op-card cp-card">
+          <span class="pin"></span>
+          <h2>{service.name}の特典とメアのコード 🎁</h2>
+          {service.codeCardsLead && <p>{service.codeCardsLead}</p>}
+          <p class="section-note cp-notice">下の掲示板では、みんなが投稿したコードも探せます。</p>
+        </section>
+        {service.codeCards.map((card, i) => (
+          <section class="op-card cp-card">
+            <span class="pin"></span>
+            <h2>{service.name}の{card.label} 🎁</h2>
+            <p><strong>登録者特典：{card.benefit}</strong></p>
+            <div class="code-row cp-code">
+              <code>{card.code}</code>
+              <button class="copy-btn cp-cta cp-cta--sub" type="button" data-copy={card.code} data-service={service.slug}>
+                <span class="copy-label">コピー</span>
+              </button>
+              {i === 0 && service.operatorUrl && (
+                <a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a>
+              )}
+            </div>
+            <p class="section-note cp-notice">{card.how}</p>
+          </section>
+        ))}
+      </>
+    ) : (
+      <section class="op-card cp-card">
+        <span class="pin"></span>
+        <h2>{service.name}の特典とメアの{codeLabel} 🎁</h2>
+        <div class="code-row cp-code">
+          <code>{service.operatorCode}</code>
+          <button class="copy-btn cp-cta cp-cta--sub" type="button" data-copy={service.operatorCode} data-service={service.slug}>
+            <span class="copy-label">コピー</span>
+          </button>
+          {service.operatorUrl && (
+            <a class="btn cp-cta" href={service.operatorUrl} target="_blank" rel="noopener sponsored" data-ref-service={service.slug} data-ref-placement="service-panel" data-service={service.slug} data-position="service-panel">{urlLabel}</a>
+          )}
+        </div>
+        <p class="section-note cp-notice">上のコードは運営者（メア）の{codeLabel}です。無言利用OK♪ 下の掲示板では、みんなが投稿したコードも探せます。</p>
+      </section>
+    )}
 
     <section class="paper cp-card" id="cp-howto">
       <h2>{service.name}のコードの使い方 <span class="deco">📝</span></h2>
