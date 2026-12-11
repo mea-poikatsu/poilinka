@@ -68,24 +68,6 @@ const jsonLd = [
       {service.intro.map((p) => <p>{p}</p>)}
     </section>
 
-    <section class="paper cp-card" aria-label={`${service.name}の条件早見カード`}>
-      <h2>{service.name}の条件早見カード</h2>
-      <div class="svc-summary-grid cp-grid">
-        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">登録者特典</span><strong>{service.benefit}</strong></div>
-        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">期限</span><strong>{service.deadline ?? '期限の定めなし（変更・終了の可能性あり）'}</strong></div>
-        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">特典・条件の確認日</span><strong>{service.verified ?? '板ページで確認'}</strong></div>
-        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">コードの形</span><strong>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</strong></div>
-      </div>
-      <style>.svc-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}.svc-summary-card{background:#fffdf7;border:1.5px dashed rgba(111,69,37,.55);border-radius:10px;padding:12px;box-shadow:0 2px 6px rgba(80,50,20,.18)}.svc-summary-label{display:block;font-size:11px;font-weight:800;color:#0a7d6c;margin-bottom:5px}.svc-summary-card strong{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.howto{list-style:none;padding:0;display:grid;gap:10px}.howto li{background:#fffdf7;border:1.5px solid rgba(111,69,37,.35);border-radius:10px;padding:12px 12px 12px 48px;position:relative;box-shadow:0 2px 6px rgba(80,50,20,.15)}.howto li::before{counter-increment:step;content:counter(step);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#0d9f8a;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}.howto{counter-reset:step}.notes-list{list-style:none;padding:0;display:grid;gap:8px}.notes-list li{background:#fff3a6;border-radius:8px;padding:10px 12px;font-size:13.5px}</style>
-    </section>
-
-    <section class="paper cp-card" aria-label="POINAVIAの詳細ページ">
-      <h2>{service.name}の特典・条件を詳しく見る</h2>
-      <p>紹介コード・特典額・条件・期限・確認日は、総合ポータルPOINAVIAの{service.name}詳細ページにまとめています。</p>
-      {service.slug === 'hapitas' && <p hidden style="display:none" aria-hidden="true" data-kanshasai-notice data-hide-after="2026-12-16T00:00:00+09:00">12月15日まで秋の特別大感謝祭（エントリー必須）。詳しくは<a href="https://mea-poikatsu.github.io/poinavia/service/hapitas/#kanshasai">POINAVIAのハピタス詳細</a>へ。<script is:inline>(function(){var e=document.currentScript&&document.currentScript.parentElement;if(!e)return;var t=Date.parse('2026-12-16T00:00:00+09:00');var timer=0;function h(){e.hidden=true;e.style.display='none';e.setAttribute('aria-hidden','true');}function c(){clearTimeout(timer);var d=t-Date.now();if(d<=0){h();return;}e.hidden=false;e.style.display='';e.removeAttribute('aria-hidden');timer=setTimeout(c,Math.min(d,2147483647));}window.addEventListener('pageshow',c);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c();});window.addEventListener('focus',c);c();})();</script></p>}
-      <p><a class="btn cp-cta" href={`https://mea-poikatsu.github.io/poinavia/service/${service.slug}/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=board-detail`} target="_blank" rel="noopener">POINAVIAの{service.name}詳細ページへ →</a></p>
-    </section>
-
     {service.codeCards ? (
       <>
         <section class="op-card cp-card">
@@ -129,6 +111,26 @@ const jsonLd = [
       </section>
     )}
 
+    <BoardApp fixedService={service.slug} />
+
+    <section class="paper cp-card" aria-label={`${service.name}の条件早見カード`}>
+      <h2>{service.name}の条件早見カード</h2>
+      <div class="svc-summary-grid cp-grid">
+        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">登録者特典</span><strong>{service.benefit}</strong></div>
+        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">期限</span><strong>{service.deadline ?? '期限の定めなし（変更・終了の可能性あり）'}</strong></div>
+        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">特典・条件の確認日</span><strong>{service.verified ?? '板ページで確認'}</strong></div>
+        <div class="svc-summary-card cp-metric-card"><span class="svc-summary-label">コードの形</span><strong>{service.codeIsUrl ? '紹介リンク型' : (service.codeLabel ?? '紹介コード')}</strong></div>
+      </div>
+      <style>.svc-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}.svc-summary-card{background:#fffdf7;border:1.5px dashed rgba(111,69,37,.55);border-radius:10px;padding:12px;box-shadow:0 2px 6px rgba(80,50,20,.18)}.svc-summary-label{display:block;font-size:11px;font-weight:800;color:#0a7d6c;margin-bottom:5px}.svc-summary-card strong{font-size:14px;line-height:1.5;overflow-wrap:anywhere}.howto{list-style:none;padding:0;display:grid;gap:10px}.howto li{background:#fffdf7;border:1.5px solid rgba(111,69,37,.35);border-radius:10px;padding:12px 12px 12px 48px;position:relative;box-shadow:0 2px 6px rgba(80,50,20,.15)}.howto li::before{counter-increment:step;content:counter(step);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:#0d9f8a;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}.howto{counter-reset:step}.notes-list{list-style:none;padding:0;display:grid;gap:8px}.notes-list li{background:#fff3a6;border-radius:8px;padding:10px 12px;font-size:13.5px}</style>
+    </section>
+
+    <section class="paper cp-card" aria-label="POINAVIAの詳細ページ">
+      <h2>{service.name}の特典・条件を詳しく見る</h2>
+      <p>紹介コード・特典額・条件・期限・確認日は、総合ポータルPOINAVIAの{service.name}詳細ページにまとめています。</p>
+      {service.slug === 'hapitas' && <p hidden style="display:none" aria-hidden="true" data-kanshasai-notice data-hide-after="2026-12-16T00:00:00+09:00">12月15日まで秋の特別大感謝祭（エントリー必須）。詳しくは<a href="https://mea-poikatsu.github.io/poinavia/service/hapitas/#kanshasai">POINAVIAのハピタス詳細</a>へ。<script is:inline>(function(){var e=document.currentScript&&document.currentScript.parentElement;if(!e)return;var t=Date.parse('2026-12-16T00:00:00+09:00');var timer=0;function h(){e.hidden=true;e.style.display='none';e.setAttribute('aria-hidden','true');}function c(){clearTimeout(timer);var d=t-Date.now();if(d<=0){h();return;}e.hidden=false;e.style.display='';e.removeAttribute('aria-hidden');timer=setTimeout(c,Math.min(d,2147483647));}window.addEventListener('pageshow',c);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')c();});window.addEventListener('focus',c);c();})();</script></p>}
+      <p><a class="btn cp-cta" href={`https://mea-poikatsu.github.io/poinavia/service/${service.slug}/?utm_source=poilinka&utm_medium=internal&utm_campaign=cross-site&utm_content=board-detail`} target="_blank" rel="noopener">POINAVIAの{service.name}詳細ページへ →</a></p>
+    </section>
+
     <section class="paper cp-card" id="cp-howto">
       <h2>{service.name}のコードの使い方 <span class="deco">📝</span></h2>
       <ol class="howto">
@@ -167,7 +169,6 @@ const jsonLd = [
       )}
     </section>
 
-    <BoardApp fixedService={service.slug} />
 
     <section class="paper cp-card" id="cp-others">
       <h2>ほかのサービスの掲示板 <span class="deco">🎀</span></h2>
