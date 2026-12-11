@@ -17,7 +17,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   freecash: {
     slug: "freecash",
     blogSlug: "freecash",
-    benefit: "1,430円分",
+    benefit: "1,430円分＋ルーレット",
     operatorCode: "3BQLXB",
     operatorUrl: "https://freecash.com/r/3BQLXB",
     blurb: "ゲームを遊ぶだけで報酬が貯まる、海外発の人気ポイ活サービス。",
@@ -65,7 +65,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   orikuji: {
     slug: "orikuji",
     blogSlug: "orikuji",
-    benefit: "両方に500円分",
+    benefit: "500円分",
     operatorCode: "AZ3pOY",
     operatorUrl: "https://bit.ly/4fEUA8S",
     blurb: "0円でも楽しめるオンラインオリパ。コード入力は新規登録後24時間以内に。",
@@ -89,7 +89,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   butamaru: {
     slug: "butamaru",
     blogSlug: "butamaru",
-    benefit: "500pt（50円分）",
+    benefit: "500pt",
     operatorCode: "JUTN9FH",
     operatorUrl: "https://app.moneypig.gy/friend_code?friend_code=JUTN9FH",
     blurb: "ぶたの風船をタップして短いCMを見るだけでポイントが貯まるアプリ。",
