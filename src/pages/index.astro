@@ -140,7 +140,7 @@ function codeClass(code: string, isUrl: boolean): string {
             {shelf.services.map((s) => {
               const isUrl = Boolean(s.codeIsUrl);
               const codeLabel = s.codeLabel ?? '紹介コード';
-              const labelText = isUrl ? 'メアの紹介リンク' : `メアの${codeLabel}`;
+              const labelText = isUrl ? 'メアの紹介リンク' : (s.slug === 'dips' ? codeLabel : `メアの${codeLabel}`);
               return (
                 <div class={`note ${NOTE_COLORS[s.slug] ?? 'c1'}`} data-lb-name={s.name}>
                   <span class="tape"></span>
