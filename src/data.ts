@@ -41,7 +41,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   moppy: {
     slug: "moppy",
     blogSlug: "moppy",
-    benefit: "7,000円分",
+    benefit: "7,000円分（＋α 12月抽選ドリンクギフト）",
     operatorCode: "7xaGA123",
     operatorUrl: "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123",
     blurb: "累計利用者1,400万人突破の人気ポイントサイト。",
@@ -57,7 +57,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   "tiktok-lite": {
     slug: "tiktok-lite",
     blogSlug: "tiktok-lite",
-    benefit: "1,400円分",
+    benefit: "1,400円分（登録のみ）／2,750円分（14日連続チェックイン・併用不可）",
     operatorCode: "890270647",
     operatorUrl: "https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/",
     blurb: "TikTokの軽量版。動画視聴などでコツコツポイントが貯まります。",
@@ -65,7 +65,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   orikuji: {
     slug: "orikuji",
     blogSlug: "orikuji",
-    benefit: "500円分",
+    benefit: "500円分（＋α 初回購入で100限定コイン）",
     operatorCode: "AZ3pOY",
     operatorUrl: "https://bit.ly/4fEUA8S",
     blurb: "0円でも楽しめるオンラインオリパ。コード入力は新規登録後24時間以内に。",
@@ -73,7 +73,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   pokekatsu: {
     slug: "pokekatsu",
     blogSlug: "pokekatsu",
-    benefit: "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン",
+    benefit: "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン（＋α 招待経由・累計1,000円利用で300コイン）",
     operatorCode: "2BGZ325P",
     operatorUrl: null,
     blurb: "スロットガチャが目玉のオンラインオリパ。",
@@ -97,7 +97,7 @@ export const SERVICE_CARDS: Record<string, ServiceCard> = {
   dips: {
     slug: "dips",
     blogSlug: "dips",
-    benefit: "水1,000g＋高級肥料10個",
+    benefit: "水1,000g＋高級肥料15個＋コイン10枚",
     operatorCode: "MEAPOI",
     operatorUrl: "https://dips.underduck.io/farm/invite",
     blurb: "作物を育てて本物のギフトカードに挑戦できる無料ゲーム。コード入力は登録から24時間以内に。",
