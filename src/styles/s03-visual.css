@@ -70,11 +70,3 @@ html body.s03-app-visual .cta-card.cp-cta-bar .btn{white-space:nowrap;width:auto
 html body.s03-app-visual .section-note.cp-notice{border:0;background:transparent;padding:0}
 html{scroll-padding-bottom:calc(190px + env(safe-area-inset-bottom))}
 html body.s03-app-visual #board-form{scroll-margin-bottom:calc(190px + env(safe-area-inset-bottom))}
-/* 2026-12-12 dips固定コード圧縮: 2コードを1カード化し390x844で両コードを1画面目へ。金額・コード・URL・文言は不変 */
-html body.s03-app-visual .code-cards-compact{margin-top:14px;padding-top:14px;padding-bottom:12px}
-html body.s03-app-visual .code-cards-compact h2{margin-bottom:6px}
-html body.s03-app-visual .code-cards-compact p{margin:6px 0 4px;line-height:1.4;font-size:15px}
-html body.s03-app-visual .code-cards-compact .code-row{gap:8px;padding:8px 10px}
-html body.s03-app-visual .code-cards-compact .code-row code{padding:6px 12px}
-html body.s03-app-visual .code-cards-compact .section-note{margin-top:8px;line-height:1.55}
-html body.s03-app-visual .code-cards-compact .code-row .btn,html body.s03-app-visual .code-cards-compact .code-row .copy-btn{padding:10px 12px;font-size:14px;min-height:44px}
