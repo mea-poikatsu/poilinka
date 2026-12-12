@@ -16,7 +16,7 @@ const isRules = path === '/rules/';
 const railServices = SERVICES.filter((s) => s.slug !== svcSlug);
 const SHELVES = [
   { title: 'ポイントサイトの棚', slugs: ['freecash', 'warau', 'hapitas', 'moppy', 'ecnavi', 'pointtown', 'gendama'] },
-  { title: '動画・歩数・ゲームアプリの棚', slugs: ['tiktok', 'tiktok-lite', 'orikuji', 'pokekatsu', 'sampo', 'butamaru', 'dips'] },
+  { title: '動画・歩数・ゲームアプリの棚', slugs: ['tiktok', 'tiktok-lite', 'orikuji', 'pokekatsu', 'sampo', 'butamaru', 'dips', 'usapo', 'trima', 'npopo'] },
   { title: 'お金・決済・フリマの棚', slugs: ['rakuten-mobile', 'mercari', 'paypay', 'airwallet'] },
 ].map((d) => ({ title: d.title, count: d.slugs.filter((x) => SERVICES.some((s) => s.slug === x)).length }));
 const subnav = isTop
