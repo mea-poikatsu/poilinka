@@ -38,7 +38,7 @@ export const SERVICES: Service[] = [
     slug: 'freecash',
     name: 'Freecash',
     blogSlug: 'freecash',
-    benefit: '1,430円分＋毎日のルーレットで無条件ボーナス',
+    benefit: '1,430円分（＋α 毎日のルーレット）',
     deadline: null,
     verified: '2026-11-24',
     operatorCode: '3BQLXB',
@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
     blurb: 'ゲームを遊ぶだけで報酬が貯まる、海外発の人気ポイ活サービス。',
     intro: [
       'Freecashは、紹介リンクから登録して対象のゲームをプレイするだけで報酬がもらえる、海外発の人気ポイ活サービスです。スマホで簡単に始められ、ゲームを楽しみながらポイントを貯められます。',
-      'このページでは、Freecashの紹介コードを投稿・検索できます。毎日のルーレットで無条件ボーナスがもらえたり、ゲームにログインするだけでも報酬がもらえます。',
+      'このページでは、Freecashの紹介コードを投稿・検索できます。＋αとして毎日のルーレットもあります。',
     ],
     howTo: [
       '紹介リンクからFreecashに新規登録する',
@@ -54,7 +54,7 @@ export const SERVICES: Service[] = [
       '条件を達成して報酬を受け取る',
     ],
     notes: [
-      '毎日のルーレットで無条件ボーナス、ゲームにログインするだけでもらえる報酬もあります。',
+      '＋αとして毎日のルーレットもあります。',
     ],
   },
   {
